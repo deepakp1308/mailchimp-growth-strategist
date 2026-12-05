@@ -1,0 +1,146 @@
+{
+  "run_id": "a5b245d6-d390-47ba-9b8e-f5481ec42fe4",
+  "completed_utc": "2026-12-05T23:53:14.521098+00:00",
+  "provider": "codex",
+  "case_sha256": "9b367417c423cb5a626fb003caa03865a68b2c8ae4de2568c45c4bd7260ac568",
+  "calls": [
+    {
+      "portal": "Aster",
+      "input_sha256": "7ea14ad372a63943e4dc30df22bb61d0c1c7096e21c899e0134b00106a817ca5",
+      "audit": {
+        "model": "gpt-6-sol",
+        "usage": {
+          "input_tokens": 13556,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 133,
+          "reasoning_output_tokens": 31
+        },
+        "tool_calls": 0,
+        "response_sha256": "dc6da5a59ac66dcc7076b16c0dd01eb286ac7bb7a9ce8d73ee285098e01c42ff"
+      }
+    },
+    {
+      "portal": "Birch",
+      "input_sha256": "1f6e8681f65f7e26c5d4d13b3577fb4675b32d76544e1cf1a1e8228c6fbf38ac",
+      "audit": {
+        "model": "gpt-6-sol",
+        "usage": {
+          "input_tokens": 13557,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 114,
+          "reasoning_output_tokens": 27
+        },
+        "tool_calls": 0,
+        "response_sha256": "199c686a89bed5764e1c87f49b47d1c13a87dcad6296fd7e54110776ec397ecc"
+      }
+    }
+  ],
+  "responses": {
+    "Aster": {
+      "answers": [
+        {
+          "task": "first_request",
+          "value": "GET /v1/notebooks",
+          "page": "quickstart",
+          "quote": "List notebooks with GET /v1/notebooks."
+        },
+        {
+          "task": "scope",
+          "value": "notebooks.read",
+          "page": "quickstart",
+          "quote": "Use a token carrying the notebooks.read permission."
+        },
+        {
+          "task": "retry",
+          "value": "Retry-After",
+          "page": "errors",
+          "quote": "A 429 response includes Retry-After."
+        }
+      ]
+    },
+    "Birch": {
+      "answers": [
+        {
+          "task": "first_request",
+          "value": "GET /api/notebooks",
+          "page": "quickstart",
+          "quote": "Use GET /api/notebooks to list notebooks."
+        },
+        {
+          "task": "scope",
+          "value": "notebook:list",
+          "page": "quickstart",
+          "quote": "Authorize the notebook:list permission for this call."
+        },
+        {
+          "task": "retry",
+          "value": "",
+          "page": "",
+          "quote": ""
+        }
+      ]
+    }
+  },
+  "scorecards": [
+    {
+      "portal": "Aster",
+      "supported": 3,
+      "tasks": 3,
+      "supported_rate": 1.0,
+      "observations": [
+        {
+          "task": "first_request",
+          "outcome": "supported",
+          "answer": "GET /v1/notebooks",
+          "page": "quickstart",
+          "quote": "List notebooks with GET /v1/notebooks."
+        },
+        {
+          "task": "scope",
+          "outcome": "supported",
+          "answer": "notebooks.read",
+          "page": "quickstart",
+          "quote": "Use a token carrying the notebooks.read permission."
+        },
+        {
+          "task": "retry",
+          "outcome": "supported",
+          "answer": "Retry-After",
+          "page": "errors",
+          "quote": "A 429 response includes Retry-After."
+        }
+      ]
+    },
+    {
+      "portal": "Birch",
+      "supported": 2,
+      "tasks": 3,
+      "supported_rate": 0.6666666666666666,
+      "observations": [
+        {
+          "task": "first_request",
+          "outcome": "supported",
+          "answer": "GET /api/notebooks",
+          "page": "quickstart",
+          "quote": "Use GET /api/notebooks to list notebooks."
+        },
+        {
+          "task": "scope",
+          "outcome": "supported",
+          "answer": "notebook:list",
+          "page": "quickstart",
+          "quote": "Authorize the notebook:list permission for this call."
+        },
+        {
+          "task": "retry",
+          "outcome": "unanswered",
+          "answer": "",
+          "page": "",
+          "quote": ""
+        }
+      ]
+    }
+  ]
+}

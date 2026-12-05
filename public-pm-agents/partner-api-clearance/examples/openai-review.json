@@ -1,0 +1,53 @@
+{
+  "proposal": "episode-index-pilot",
+  "as_of": "2026-12-05",
+  "decision": "hold",
+  "human_decision": "pending",
+  "review_agenda": [
+    {
+      "control_id": "retention/episode-metadata",
+      "question_key": "reduce-retention",
+      "evidence_ids": [
+        "metadata-retention"
+      ],
+      "question": "Can the index and its copies meet the documented deletion deadline?",
+      "owner": "Data engineer"
+    },
+    {
+      "control_id": "expiry/access-grant",
+      "question_key": "expiry-clause",
+      "evidence_ids": [
+        "bulk-expiry"
+      ],
+      "question": "Which current provider passage covers grant expiry for this purpose?",
+      "owner": "Platform engineer"
+    },
+    {
+      "control_id": "consent/episode-metadata",
+      "question_key": "consent-clause",
+      "evidence_ids": [
+        "metadata-consent"
+      ],
+      "question": "How does the entitlement exception apply to users in this pilot?",
+      "owner": "Product designer"
+    }
+  ],
+  "receipt": {
+    "provider": "codex",
+    "case_file_sha256": "02ac20a36172405d1f0fa563cc5a18f5ad3601b6f2bc0757bde277ccc4569b31",
+    "report_sha256": "6e341866beca8a53872801e129b5c7d5c4a5f62aedc3549f7f6e966964951786",
+    "input_sha256": "db27ae0c1055487ee91299faf23d697c97613c086264f1c710937f1cedabbe12",
+    "instructions_sha256": "f4b05323ff908d596aec6876e2f465991b9fb3db11b9ea6631ad451eb9957d0c",
+    "schema_sha256": "95d80480f3c62d240dea5a966269b965cf058ce353504663aa6b949de03d7fac",
+    "model": "gpt-6-sol",
+    "usage": {
+      "input_tokens": 14168,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 146,
+      "reasoning_output_tokens": 52
+    },
+    "tool_calls": 0,
+    "response_sha256": "d43d3b7c8617693e6f9ea559ee89be593d8f966e33a5d2aeba5f1e122366ecb8"
+  }
+}

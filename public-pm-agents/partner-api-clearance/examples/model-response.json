@@ -1,0 +1,1 @@
+{"agenda":[{"control_id":"retention/episode-metadata","question_key":"reduce-retention","evidence_ids":["metadata-retention"]},{"control_id":"expiry/access-grant","question_key":"expiry-clause","evidence_ids":["bulk-expiry"]},{"control_id":"consent/episode-metadata","question_key":"consent-clause","evidence_ids":["metadata-consent"]}]}

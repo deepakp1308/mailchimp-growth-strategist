@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    {"id":"first_request","question":"Which exact HTTP request line (method and path) lists notebooks?"},
+    {"id":"scope","question":"Which exact permission name is needed to list notebooks?"},
+    {"id":"retry","question":"Which response header tells the developer how long to wait after a rate limit?"}
+  ],
+  "portals": [
+    {
+      "id":"Aster",
+      "pages":[{"id":"quickstart","text":"List notebooks with GET /v1/notebooks. Use a token carrying the notebooks.read permission."},{"id":"errors","text":"A 429 response includes Retry-After. Wait the indicated number of seconds before making another request."}],
+      "expected":{"first_request":"GET /v1/notebooks","scope":"notebooks.read","retry":"Retry-After"}
+    },
+    {
+      "id":"Birch",
+      "pages":[{"id":"quickstart","text":"Use GET /api/notebooks to list notebooks. Authorize the notebook:list permission for this call."},{"id":"errors","text":"A 429 response means the request rate is too high. Slow down before trying again."}],
+      "expected":{"first_request":"GET /api/notebooks","scope":"notebook:list","retry":"Retry-After"}
+    }
+  ]
+}

@@ -114,3 +114,7 @@ Every recommendation must include `{predicted_metric, predicted_delta, predicted
 ## Product management lifecycle agents
 
 Seven OpenAI agents cover research planning, concept prototyping, acceptance criteria, delivery blockers, positioning, launch readiness and product retirement. The package includes a local browser workbench, detailed agent guides and recorded acceptance runs. [Open the agent suite](pm-lifecycle-agents/README.md) · [Review the verification results](pm-lifecycle-agents/verification/README.md)
+
+## Public developer and integration review agents
+
+[Developer Portal Benchmark and Partner API Clearance](public-pm-agents/README.md) include examples, tests and recorded pilot results.

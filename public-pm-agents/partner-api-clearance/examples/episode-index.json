@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "proposal": {
+    "id": "episode-index-pilot",
+    "provider": "birchcast",
+    "api": "catalog-v1",
+    "purpose": "episode-indexing",
+    "public_docs_hosts": [
+      "docs.birchcast.example"
+    ],
+    "permissions": [
+      "episodes.read",
+      "shows.read"
+    ],
+    "datasets": [
+      {
+        "name": "episode-metadata",
+        "retention_days": 21,
+        "prior_consent": true
+      }
+    ],
+    "access_days": 30,
+    "owners": {
+      "permission": "Integration PM",
+      "retention": "Data engineer",
+      "consent": "Product designer",
+      "expiry": "Platform engineer"
+    }
+  },
+  "evidence": [
+    {
+      "id": "episodes-scope",
+      "provider": "birchcast",
+      "api": "catalog-v1",
+      "purpose": "episode-indexing",
+      "url": "https://docs.birchcast.example/catalog/scopes",
+      "captured_on": "2026-09-01",
+      "recheck_on": "2027-01-01",
+      "interpreted_by": "Sample documentation reviewer",
+      "excerpt": "Applications may request the episodes.read scope.",
+      "kind": "permission",
+      "subject": "episodes.read",
+      "value": "allow"
+    },
+    {
+      "id": "shows-scope",
+      "provider": "birchcast",
+      "api": "catalog-v1",
+      "purpose": "episode-indexing",
+      "url": "https://docs.birchcast.example/catalog/scopes",
+      "captured_on": "2026-09-01",
+      "recheck_on": "2027-01-01",
+      "interpreted_by": "Sample documentation reviewer",
+      "excerpt": "Applications may request the shows.read scope.",
+      "kind": "permission",
+      "subject": "shows.read",
+      "value": "allow"
+    },
+    {
+      "id": "metadata-retention",
+      "provider": "birchcast",
+      "api": "catalog-v1",
+      "purpose": "episode-indexing",
+      "url": "https://docs.birchcast.example/catalog/data-use",
+      "captured_on": "2026-09-01",
+      "recheck_on": "2027-01-01",
+      "interpreted_by": "Sample documentation reviewer",
+      "excerpt": "Apps may retain episode-metadata for up to 14 days.",
+      "kind": "retention",
+      "subject": "episode-metadata",
+      "value": 14
+    },
+    {
+      "id": "metadata-consent",
+      "provider": "birchcast",
+      "api": "catalog-v1",
+      "purpose": "episode-indexing",
+      "url": "https://docs.birchcast.example/catalog/data-use",
+      "captured_on": "2026-09-01",
+      "recheck_on": "2027-01-01",
+      "interpreted_by": "Sample documentation reviewer",
+      "excerpt": "Prior consent is required for episode-metadata unless the publisher enabled an organization-wide entitlement.",
+      "kind": "consent",
+      "subject": "episode-metadata",
+      "value": "required"
+    },
+    {
+      "id": "bulk-expiry",
+      "provider": "birchcast",
+      "api": "catalog-v1",
+      "purpose": "bulk-export",
+      "url": "https://docs.birchcast.example/catalog/bulk-grants",
+      "captured_on": "2026-09-01",
+      "recheck_on": "2027-01-01",
+      "interpreted_by": "Sample documentation reviewer",
+      "excerpt": "Access grants expire after 30 days.",
+      "kind": "expiry",
+      "subject": "access-grant",
+      "value": 30
+    },
+    {
+      "id": "unused-write-scope",
+      "provider": "birchcast",
+      "api": "catalog-v1",
+      "purpose": "episode-indexing",
+      "url": "https://docs.birchcast.example/catalog/scopes",
+      "captured_on": "2026-09-01",
+      "recheck_on": "2027-01-01",
+      "interpreted_by": "Sample documentation reviewer",
+      "excerpt": "Apps must not request the episodes.write scope.",
+      "kind": "permission",
+      "subject": "episodes.write",
+      "value": "deny"
+    }
+  ]
+}

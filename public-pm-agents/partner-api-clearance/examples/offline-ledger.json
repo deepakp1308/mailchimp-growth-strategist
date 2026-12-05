@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "proposal": "episode-index-pilot",
+  "as_of": "2026-12-05",
+  "decision": "hold",
+  "human_decision": "pending",
+  "counts": {
+    "hold": 2,
+    "review": 1,
+    "supported": 2
+  },
+  "ledger": [
+    {
+      "id": "permission/episodes.read",
+      "kind": "permission",
+      "subject": "episodes.read",
+      "planned": "allow",
+      "evidence_values": [
+        "allow"
+      ],
+      "status": "supported",
+      "reason": "The planned setting fits the supplied evidence.",
+      "owner": "Integration PM",
+      "next_step": "Confirm the cited terms and implementation during human review.",
+      "evidence": [
+        {
+          "id": "episodes-scope",
+          "provider": "birchcast",
+          "api": "catalog-v1",
+          "purpose": "episode-indexing",
+          "url": "https://docs.birchcast.example/catalog/scopes",
+          "captured_on": "2026-09-01",
+          "recheck_on": "2027-01-01",
+          "interpreted_by": "Sample documentation reviewer",
+          "excerpt": "Applications may request the episodes.read scope.",
+          "kind": "permission",
+          "subject": "episodes.read",
+          "value": "allow",
+          "quality": "usable",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "permission/shows.read",
+      "kind": "permission",
+      "subject": "shows.read",
+      "planned": "allow",
+      "evidence_values": [
+        "allow"
+      ],
+      "status": "supported",
+      "reason": "The planned setting fits the supplied evidence.",
+      "owner": "Integration PM",
+      "next_step": "Confirm the cited terms and implementation during human review.",
+      "evidence": [
+        {
+          "id": "shows-scope",
+          "provider": "birchcast",
+          "api": "catalog-v1",
+          "purpose": "episode-indexing",
+          "url": "https://docs.birchcast.example/catalog/scopes",
+          "captured_on": "2026-09-01",
+          "recheck_on": "2027-01-01",
+          "interpreted_by": "Sample documentation reviewer",
+          "excerpt": "Applications may request the shows.read scope.",
+          "kind": "permission",
+          "subject": "shows.read",
+          "value": "allow",
+          "quality": "usable",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "retention/episode-metadata",
+      "kind": "retention",
+      "subject": "episode-metadata",
+      "planned": 21,
+      "evidence_values": [
+        14
+      ],
+      "status": "hold",
+      "reason": "The proposal exceeds a documented restriction.",
+      "owner": "Data engineer",
+      "next_step": "Shorten storage time and update the deletion design.",
+      "evidence": [
+        {
+          "id": "metadata-retention",
+          "provider": "birchcast",
+          "api": "catalog-v1",
+          "purpose": "episode-indexing",
+          "url": "https://docs.birchcast.example/catalog/data-use",
+          "captured_on": "2026-09-01",
+          "recheck_on": "2027-01-01",
+          "interpreted_by": "Sample documentation reviewer",
+          "excerpt": "Apps may retain episode-metadata for up to 14 days.",
+          "kind": "retention",
+          "subject": "episode-metadata",
+          "value": 14,
+          "quality": "usable",
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "consent/episode-metadata",
+      "kind": "consent",
+      "subject": "episode-metadata",
+      "planned": true,
+      "evidence_values": [],
+      "status": "review",
+      "reason": "At least one relevant excerpt needs interpretation.",
+      "owner": "Product designer",
+      "next_step": "Read the full cited clause and resolve qualifications or annotation errors.",
+      "evidence": [
+        {
+          "id": "metadata-consent",
+          "provider": "birchcast",
+          "api": "catalog-v1",
+          "purpose": "episode-indexing",
+          "url": "https://docs.birchcast.example/catalog/data-use",
+          "captured_on": "2026-09-01",
+          "recheck_on": "2027-01-01",
+          "interpreted_by": "Sample documentation reviewer",
+          "excerpt": "Prior consent is required for episode-metadata unless the publisher enabled an organization-wide entitlement.",
+          "kind": "consent",
+          "subject": "episode-metadata",
+          "value": "required",
+          "quality": "interpretation_needed",
+          "issues": [
+            "The supplied excerpt does not unambiguously match the annotated rule."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expiry/access-grant",
+      "kind": "expiry",
+      "subject": "access-grant",
+      "planned": 30,
+      "evidence_values": [],
+      "status": "hold",
+      "reason": "No current, matching evidence establishes this control.",
+      "owner": "Platform engineer",
+      "next_step": "Supply a dated, applicable provider excerpt for this requirement.",
+      "evidence": [
+        {
+          "id": "bulk-expiry",
+          "provider": "birchcast",
+          "api": "catalog-v1",
+          "purpose": "bulk-export",
+          "url": "https://docs.birchcast.example/catalog/bulk-grants",
+          "captured_on": "2026-09-01",
+          "recheck_on": "2027-01-01",
+          "interpreted_by": "Sample documentation reviewer",
+          "excerpt": "Access grants expire after 30 days.",
+          "kind": "expiry",
+          "subject": "access-grant",
+          "value": 30,
+          "quality": "excluded",
+          "issues": [
+            "The source purpose differs from the proposal."
+          ]
+        }
+      ]
+    }
+  ],
+  "unused_evidence": [
+    "unused-write-scope"
+  ]
+}
