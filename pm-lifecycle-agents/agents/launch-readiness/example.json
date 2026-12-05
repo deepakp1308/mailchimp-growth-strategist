@@ -1,0 +1,45 @@
+{
+  "brief": "Assess whether a fictional scheduling team should expand a reminder pilot from staff testing to a customer cohort.",
+  "evidence": [
+    {
+      "id": "L1",
+      "text": "Engineering rehearsed disabling reminders and confirmed existing appointments stay intact."
+    },
+    {
+      "id": "L2",
+      "text": "Support confirms that its runbook has not been reviewed. Product marketing has draft notes ready for review."
+    },
+    {
+      "id": "L3",
+      "text": "The release owner is the scheduling lead. Pause if duplicate reminders exceed 1% in a rolling hour; the on-call engineer owns rollback."
+    }
+  ],
+  "facts": {
+    "release_owner": "Scheduling lead",
+    "rollback_trigger": "Duplicate reminders exceed 1% in a rolling hour",
+    "rollback_owner": "On-call engineer",
+    "checks": [
+      {
+        "id": "ROLLBACK",
+        "team": "Engineering",
+        "critical": true,
+        "status": "ready",
+        "source": "L1"
+      },
+      {
+        "id": "SUPPORT",
+        "team": "Support",
+        "critical": true,
+        "status": "missing",
+        "source": "L2"
+      },
+      {
+        "id": "NOTES",
+        "team": "Product marketing",
+        "critical": false,
+        "status": "missing",
+        "source": null
+      }
+    ]
+  }
+}

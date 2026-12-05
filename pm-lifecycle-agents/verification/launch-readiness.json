@@ -1,0 +1,146 @@
+{
+  "id": "068e6468cee54254b976d1510742cb4c",
+  "agent": "launch-readiness",
+  "provider": "codex",
+  "model": "gpt-6-sol",
+  "input_sha256": "9a994062e992c7315a4bc915b5931a2d8615a2830fd31ae88149ca639b7865b3",
+  "created_at": "2026-12-05T22:20:46.521575+00:00",
+  "case": {
+    "brief": "Assess whether a fictional scheduling team should expand a reminder pilot from staff testing to a customer cohort.",
+    "evidence": [
+      {
+        "id": "L1",
+        "text": "Engineering rehearsed disabling reminders and confirmed existing appointments stay intact."
+      },
+      {
+        "id": "L2",
+        "text": "Support confirms that its runbook has not been reviewed. Product marketing has draft notes ready for review."
+      },
+      {
+        "id": "L3",
+        "text": "The release owner is the scheduling lead. Pause if duplicate reminders exceed 1% in a rolling hour; the on-call engineer owns rollback."
+      }
+    ],
+    "facts": {
+      "release_owner": "Scheduling lead",
+      "rollback_trigger": "Duplicate reminders exceed 1% in a rolling hour",
+      "rollback_owner": "On-call engineer",
+      "checks": [
+        {
+          "id": "ROLLBACK",
+          "team": "Engineering",
+          "critical": true,
+          "status": "ready",
+          "source": "L1"
+        },
+        {
+          "id": "SUPPORT",
+          "team": "Support",
+          "critical": true,
+          "status": "missing",
+          "source": "L2"
+        },
+        {
+          "id": "NOTES",
+          "team": "Product marketing",
+          "critical": false,
+          "status": "missing",
+          "source": null
+        }
+      ]
+    }
+  },
+  "result": {
+    "decision": "HOLD_LAUNCH: SUPPORT is missing, so the scheduling lead should not expand the reminder pilot to a customer cohort yet.",
+    "sections": {
+      "readiness": [
+        {
+          "text": "ROLLBACK — ready; owner: Engineering. Engineering rehearsed disabling reminders and confirmed existing appointments stay intact.",
+          "evidence_ids": [
+            "L1"
+          ]
+        },
+        {
+          "text": "SUPPORT — missing; owner: Support. Its runbook has not been reviewed. Next action: Support reviews the runbook and provides completion evidence to the scheduling lead.",
+          "evidence_ids": [
+            "L2"
+          ]
+        },
+        {
+          "text": "NOTES — missing, noncritical; owner: Product marketing. Draft notes are ready for review. Proposed next action: review the notes and record approval before customer communication.",
+          "evidence_ids": [
+            "L2"
+          ]
+        }
+      ],
+      "enablement": [
+        {
+          "text": "Proposed audience: the customer cohort receiving reminders. Cohort size and selection are unknown; the scheduling lead should define them in the launch brief.",
+          "evidence_ids": [
+            "L3"
+          ]
+        },
+        {
+          "text": "Support owns the runbook handoff. Proposed completion evidence: a reviewed runbook with Support's recorded review; the supplied evidence confirms review is still missing.",
+          "evidence_ids": [
+            "L2"
+          ]
+        },
+        {
+          "text": "Product marketing owns the draft notes. Proposed completion evidence: reviewed notes available to the customer cohort and Support; review has not been confirmed.",
+          "evidence_ids": [
+            "L2"
+          ]
+        }
+      ],
+      "rollback": [
+        {
+          "text": "Engineering's disabling rehearsal is complete and confirmed existing appointments stay intact. Proposed next action: include that result and the disabling steps in a rollback rehearsal record for the on-call engineer.",
+          "evidence_ids": [
+            "L1",
+            "L3"
+          ]
+        },
+        {
+          "text": "Proposed monitoring event: duplicate reminders exceed 1% in a rolling hour. At that threshold, pause the rollout and escalate to the on-call engineer, who owns rollback. Monitoring configuration and alert delivery are unknown.",
+          "evidence_ids": [
+            "L3"
+          ]
+        }
+      ],
+      "decision_packet": [
+        {
+          "text": "Decision requested from the scheduling lead: HOLD_LAUNCH for expansion from staff testing to a customer cohort. The critical SUPPORT check is missing; ROLLBACK is ready. Reconsider after Support supplies runbook review evidence, the cohort is defined, and monitoring and escalation for the 1% trigger are confirmed. This is a proposed decision packet, not a sign-off or launch.",
+          "evidence_ids": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        }
+      ]
+    },
+    "open_questions": [
+      "What are the customer cohort's size and selection criteria?",
+      "Who will monitor duplicate reminders, and how will the rolling-hour threshold alert reach the on-call engineer?",
+      "What evidence will the scheduling lead require to confirm Support's runbook review and approve the expansion?"
+    ]
+  },
+  "artifact": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Launch Readiness</title>\n<style>body{font:16px/1.55 system-ui;color:#183c38;max-width:960px;margin:auto;padding:2rem;background:#fcfbf7}h1,h2{line-height:1.2}h2{margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #abbcb1;padding:.5rem;text-align:left;overflow-wrap:anywhere}.table{overflow:auto}a{color:#07594c}li{margin:.5rem 0}summary{cursor:pointer}.alternatives{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}article,details{border:1px solid #b3c5bb;padding:.6rem}small{white-space:normal}@media print{body{max-width:none;padding:0}}</style></head>\n<body><h1>Launch Readiness</h1><p>Assess whether a fictional scheduling team should expand a reminder pilot from staff testing to a customer cohort.</p><h2>Recommendation</h2><p>HOLD_LAUNCH: SUPPORT is missing, so the scheduling lead should not expand the reminder pilot to a customer cohort yet.</p><h2>Case facts</h2><div class=\"table\"><table><thead><tr><th scope=\"col\">Control</th><th scope=\"col\">Team</th><th scope=\"col\">Critical</th><th scope=\"col\">Attested state</th><th scope=\"col\">Evidence</th></tr></thead><tbody><tr><td>ROLLBACK</td><td>Engineering</td><td>Yes</td><td>ready</td><td>L1</td></tr><tr><td>SUPPORT</td><td>Support</td><td>Yes</td><td>missing</td><td>L2</td></tr><tr><td>NOTES</td><td>Product marketing</td><td>No</td><td>missing</td><td>Missing</td></tr></tbody></table></div><h2>Readiness</h2><ul><li>ROLLBACK — ready; owner: Engineering. Engineering rehearsed disabling reminders and confirmed existing appointments stay intact. <small><a href=\"#src-1\">L1</a></small></li><li>SUPPORT — missing; owner: Support. Its runbook has not been reviewed. Next action: Support reviews the runbook and provides completion evidence to the scheduling lead. <small><a href=\"#src-2\">L2</a></small></li><li>NOTES — missing, noncritical; owner: Product marketing. Draft notes are ready for review. Proposed next action: review the notes and record approval before customer communication. <small><a href=\"#src-2\">L2</a></small></li></ul><h2>Enablement</h2><ul><li>Proposed audience: the customer cohort receiving reminders. Cohort size and selection are unknown; the scheduling lead should define them in the launch brief. <small><a href=\"#src-3\">L3</a></small></li><li>Support owns the runbook handoff. Proposed completion evidence: a reviewed runbook with Support&#x27;s recorded review; the supplied evidence confirms review is still missing. <small><a href=\"#src-2\">L2</a></small></li><li>Product marketing owns the draft notes. Proposed completion evidence: reviewed notes available to the customer cohort and Support; review has not been confirmed. <small><a href=\"#src-2\">L2</a></small></li></ul><h2>Rollback</h2><ul><li>Engineering&#x27;s disabling rehearsal is complete and confirmed existing appointments stay intact. Proposed next action: include that result and the disabling steps in a rollback rehearsal record for the on-call engineer. <small><a href=\"#src-1\">L1</a> <a href=\"#src-3\">L3</a></small></li><li>Proposed monitoring event: duplicate reminders exceed 1% in a rolling hour. At that threshold, pause the rollout and escalate to the on-call engineer, who owns rollback. Monitoring configuration and alert delivery are unknown. <small><a href=\"#src-3\">L3</a></small></li></ul><h2>Decision Packet</h2><ul><li>Decision requested from the scheduling lead: HOLD_LAUNCH for expansion from staff testing to a customer cohort. The critical SUPPORT check is missing; ROLLBACK is ready. Reconsider after Support supplies runbook review evidence, the cohort is defined, and monitoring and escalation for the 1% trigger are confirmed. This is a proposed decision packet, not a sign-off or launch. <small><a href=\"#src-1\">L1</a> <a href=\"#src-2\">L2</a> <a href=\"#src-3\">L3</a></small></li></ul><h2>Open questions</h2><ul><li>What are the customer cohort&#x27;s size and selection criteria?</li><li>Who will monitor duplicate reminders, and how will the rolling-hour threshold alert reach the on-call engineer?</li><li>What evidence will the scheduling lead require to confirm Support&#x27;s runbook review and approve the expansion?</li></ul><h2>Evidence supplied</h2><ol><li id=\"src-1\"><b>L1</b> — Engineering rehearsed disabling reminders and confirmed existing appointments stay intact.</li><li id=\"src-2\"><b>L2</b> — Support confirms that its runbook has not been reviewed. Product marketing has draft notes ready for review.</li><li id=\"src-3\"><b>L3</b> — The release owner is the scheduling lead. Pause if duplicate reminders exceed 1% in a rolling hour; the on-call engineer owns rollback.</li></ol></body></html>",
+  "attempts": 1,
+  "audit": [
+    {
+      "model": "gpt-6-sol",
+      "usage": {
+        "input_tokens": 14098,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 780,
+        "reasoning_output_tokens": 119
+      },
+      "tool_calls": 0,
+      "response_sha256": "52556017f0d5e084a5859e78380399f50224c7c930eb1c1e257d8e1e94ba27c7"
+    }
+  ],
+  "elapsed_seconds": 25.0,
+  "verification_scope": "Synthetic acceptance pilot using signed-in OpenAI Codex. Human approval and live operational outcomes were outside this run."
+}

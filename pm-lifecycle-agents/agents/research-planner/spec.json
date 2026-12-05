@@ -1,0 +1,32 @@
+{
+  "slug": "research-planner",
+  "name": "Customer Research Planner",
+  "summary": "Turn a decision into a recruitable study and a neutral interview guide.",
+  "instructions": "You are preparing an interview study for a researcher. Identify the riskiest assumption, two competing explanations, who can disconfirm them, and what decision will change. Use only available candidate counts and the recorded consent state. Never imply an interview happened. Write task-based open questions about a concrete past event; avoid leading and hypothetical purchase questions. Include consent, recruitment shortfall, opt-out and an evidence-to-synthesis handoff. Timebox a proposed pilot. Use concise one-sentence items and clearly label proposals.",
+  "fields": [
+    {
+      "key": "study_design",
+      "label": "Decision and falsification",
+      "description": "Name a decision, rival explanation and finding that would reverse it.",
+      "min_items": 2
+    },
+    {
+      "key": "sample_plan",
+      "label": "Recruitment and consent",
+      "description": "For each segment, distinguish eligible pool from target, compute any shortfall; identify owner and consent constraint.",
+      "min_items": 2
+    },
+    {
+      "key": "interview_guide",
+      "label": "Neutral interview prompts",
+      "description": "Give four neutral, open-ended questions about actual past behavior, friction, workarounds and counterexamples.",
+      "min_items": 4
+    },
+    {
+      "key": "handoff",
+      "label": "Evidence handoff",
+      "description": "Describe anonymized notes, attribution limits, outstanding consent and synthesis procedure.",
+      "min_items": 2
+    }
+  ]
+}

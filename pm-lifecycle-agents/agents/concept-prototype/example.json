@@ -1,0 +1,22 @@
+{
+  "brief": "Design two testable routes to booking the first meeting on a fictional scheduling service. Provide comparable walkthrough prototypes.",
+  "evidence": [
+    {
+      "id": "C1",
+      "text": "New coordinators often discover a time-zone mismatch after sending an invite. They can confirm a displayed local time."
+    },
+    {
+      "id": "C2",
+      "text": "Some coordinators want setup assistance. Others need an immediate editable preview. In this mock test no calendar writes are allowed."
+    }
+  ],
+  "facts": {
+    "user_job": "Confirm the first meeting in both time zones",
+    "approaches": [],
+    "constraints": [
+      "Keyboard access",
+      "No external calendar writes"
+    ],
+    "observable_success": "Correct local time displayed for both participants before confirmation"
+  }
+}

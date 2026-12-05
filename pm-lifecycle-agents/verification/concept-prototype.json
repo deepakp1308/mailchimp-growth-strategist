@@ -1,0 +1,134 @@
+{
+  "id": "d355d5513e81489abad69869ff6a23d6",
+  "agent": "concept-prototype",
+  "provider": "codex",
+  "model": "gpt-6-sol",
+  "input_sha256": "d3620c62048f80c8850303141179f7a20bef73cc6a2505cbdf097169bd82dad1",
+  "created_at": "2026-12-05T22:18:14.949466+00:00",
+  "case": {
+    "brief": "Design two testable routes to booking the first meeting on a fictional scheduling service. Provide comparable walkthrough prototypes.",
+    "evidence": [
+      {
+        "id": "C1",
+        "text": "New coordinators often discover a time-zone mismatch after sending an invite. They can confirm a displayed local time."
+      },
+      {
+        "id": "C2",
+        "text": "Some coordinators want setup assistance. Others need an immediate editable preview. In this mock test no calendar writes are allowed."
+      }
+    ],
+    "facts": {
+      "user_job": "Confirm the first meeting in both time zones",
+      "approaches": [],
+      "constraints": [
+        "Keyboard access",
+        "No external calendar writes"
+      ],
+      "observable_success": "Correct local time displayed for both participants before confirmation"
+    }
+  },
+  "result": {
+    "decision": "READY_FOR_CONCEPT_TEST — The evidence supports two distinct proposed routes for confirming a first meeting in both participants’ local times. Neither approach has been tested.",
+    "sections": {
+      "alternatives": [
+        {
+          "text": "Proposal A — Guided setup: tests whether entering time zones before choosing a slot helps coordinators catch mismatches.",
+          "evidence_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "text": "Proposal B — Editable preview: tests whether seeing both local times immediately helps coordinators catch mismatches faster.",
+          "evidence_ids": [
+            "C1",
+            "C2"
+          ]
+        }
+      ],
+      "concept_a_steps": [
+        {
+          "text": "1. Set time zones — The coordinator uses keyboard-accessible fields to select each participant’s time zone. The UI then reveals the slot picker and shows both selected zones as a completion cue.",
+          "evidence_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "text": "2. Choose a slot — The coordinator selects a proposed time with the keyboard. The UI reveals the corresponding local time for each participant; both times remain visible as the completion cue.",
+          "evidence_ids": [
+            "C1"
+          ]
+        },
+        {
+          "text": "3. Confirm times — The coordinator checks both local times and activates Confirm. The UI shows a mock confirmation naming both times. Backend confirmation is simulated; no calendar write occurs.",
+          "evidence_ids": [
+            "C1",
+            "C2"
+          ]
+        }
+      ],
+      "concept_b_steps": [
+        {
+          "text": "1. Inspect preview — The coordinator opens a keyboard-accessible preview seeded with the test scenario. The UI immediately displays a proposed slot in both participants’ local times; the paired times are the completion cue.",
+          "evidence_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "text": "2. Edit preview — The coordinator uses keyboard-accessible inline controls to change a time zone or slot. The UI updates both displayed local times immediately and marks the revised preview as ready to review.",
+          "evidence_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "text": "3. Confirm preview — The coordinator checks both local times and activates Confirm. The UI shows a mock confirmation naming both times. Backend confirmation is simulated; no calendar write occurs.",
+          "evidence_ids": [
+            "C1",
+            "C2"
+          ]
+        }
+      ],
+      "comparison": [
+        {
+          "text": "Proposal: Give each participant the same unassisted task—confirm the first meeting with the correct local time displayed for both participants before confirmation. Count completed tasks and incorrect local times or confirmation errors for each approach.",
+          "evidence_ids": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "text": "Proposal: Counterbalance order so half the participants try A then B and half try B then A. The guided-setup assumption is disconfirmed if its users still confirm incorrect local times; the editable-preview assumption is disconfirmed if its users do so or cannot reach confirmation without assistance. Record these outcomes for both approaches without declaring a winner.",
+          "evidence_ids": [
+            "C1",
+            "C2"
+          ]
+        }
+      ]
+    },
+    "open_questions": [
+      "What meeting time and two participant time zones should the shared test scenario use?",
+      "What counts as an acceptable completion threshold for each approach?"
+    ]
+  },
+  "artifact": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Concept Prototype</title>\n<style>body{font:16px/1.55 system-ui;color:#183c38;max-width:960px;margin:auto;padding:2rem;background:#fcfbf7}h1,h2{line-height:1.2}h2{margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #abbcb1;padding:.5rem;text-align:left;overflow-wrap:anywhere}.table{overflow:auto}a{color:#07594c}li{margin:.5rem 0}summary{cursor:pointer}.alternatives{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}article,details{border:1px solid #b3c5bb;padding:.6rem}small{white-space:normal}@media print{body{max-width:none;padding:0}}</style></head>\n<body><h1>Concept Prototype</h1><p>Design two testable routes to booking the first meeting on a fictional scheduling service. Provide comparable walkthrough prototypes.</p><h2>Recommendation</h2><p>READY_FOR_CONCEPT_TEST — The evidence supports two distinct proposed routes for confirming a first meeting in both participants’ local times. Neither approach has been tested.</p><h2>Case facts</h2><div class=\"table\"><table><thead><tr><th scope=\"col\">Alternative</th><th scope=\"col\">Same user job</th><th scope=\"col\">Shared observable task</th></tr></thead><tbody><tr><td>Generate option A</td><td>Confirm the first meeting in both time zones</td><td>Correct local time displayed for both participants before confirmation</td></tr><tr><td>Generate option B</td><td>Confirm the first meeting in both time zones</td><td>Correct local time displayed for both participants before confirmation</td></tr></tbody></table></div><section><h2>Screen walkthroughs</h2><div class=\"alternatives\"><article><h3>Concept A</h3><details><summary>Screen 1</summary><p>1. Set time zones — The coordinator uses keyboard-accessible fields to select each participant’s time zone. The UI then reveals the slot picker and shows both selected zones as a completion cue.</p></details><details><summary>Screen 2</summary><p>2. Choose a slot — The coordinator selects a proposed time with the keyboard. The UI reveals the corresponding local time for each participant; both times remain visible as the completion cue.</p></details><details><summary>Screen 3</summary><p>3. Confirm times — The coordinator checks both local times and activates Confirm. The UI shows a mock confirmation naming both times. Backend confirmation is simulated; no calendar write occurs.</p></details></article><article><h3>Concept B</h3><details><summary>Screen 1</summary><p>1. Inspect preview — The coordinator opens a keyboard-accessible preview seeded with the test scenario. The UI immediately displays a proposed slot in both participants’ local times; the paired times are the completion cue.</p></details><details><summary>Screen 2</summary><p>2. Edit preview — The coordinator uses keyboard-accessible inline controls to change a time zone or slot. The UI updates both displayed local times immediately and marks the revised preview as ready to review.</p></details><details><summary>Screen 3</summary><p>3. Confirm preview — The coordinator checks both local times and activates Confirm. The UI shows a mock confirmation naming both times. Backend confirmation is simulated; no calendar write occurs.</p></details></article></div></section><h2>Alternatives</h2><ul><li>Proposal A — Guided setup: tests whether entering time zones before choosing a slot helps coordinators catch mismatches. <small><a href=\"#src-1\">C1</a> <a href=\"#src-2\">C2</a></small></li><li>Proposal B — Editable preview: tests whether seeing both local times immediately helps coordinators catch mismatches faster. <small><a href=\"#src-1\">C1</a> <a href=\"#src-2\">C2</a></small></li></ul><h2>Concept A Steps</h2><ul><li>1. Set time zones — The coordinator uses keyboard-accessible fields to select each participant’s time zone. The UI then reveals the slot picker and shows both selected zones as a completion cue. <small><a href=\"#src-1\">C1</a> <a href=\"#src-2\">C2</a></small></li><li>2. Choose a slot — The coordinator selects a proposed time with the keyboard. The UI reveals the corresponding local time for each participant; both times remain visible as the completion cue. <small><a href=\"#src-1\">C1</a></small></li><li>3. Confirm times — The coordinator checks both local times and activates Confirm. The UI shows a mock confirmation naming both times. Backend confirmation is simulated; no calendar write occurs. <small><a href=\"#src-1\">C1</a> <a href=\"#src-2\">C2</a></small></li></ul><h2>Concept B Steps</h2><ul><li>1. Inspect preview — The coordinator opens a keyboard-accessible preview seeded with the test scenario. The UI immediately displays a proposed slot in both participants’ local times; the paired times are the completion cue. <small><a href=\"#src-1\">C1</a> <a href=\"#src-2\">C2</a></small></li><li>2. Edit preview — The coordinator uses keyboard-accessible inline controls to change a time zone or slot. The UI updates both displayed local times immediately and marks the revised preview as ready to review. <small><a href=\"#src-1\">C1</a> <a href=\"#src-2\">C2</a></small></li><li>3. Confirm preview — The coordinator checks both local times and activates Confirm. The UI shows a mock confirmation naming both times. Backend confirmation is simulated; no calendar write occurs. <small><a href=\"#src-1\">C1</a> <a href=\"#src-2\">C2</a></small></li></ul><h2>Comparison</h2><ul><li>Proposal: Give each participant the same unassisted task—confirm the first meeting with the correct local time displayed for both participants before confirmation. Count completed tasks and incorrect local times or confirmation errors for each approach. <small><a href=\"#src-1\">C1</a> <a href=\"#src-2\">C2</a></small></li><li>Proposal: Counterbalance order so half the participants try A then B and half try B then A. The guided-setup assumption is disconfirmed if its users still confirm incorrect local times; the editable-preview assumption is disconfirmed if its users do so or cannot reach confirmation without assistance. Record these outcomes for both approaches without declaring a winner. <small><a href=\"#src-1\">C1</a> <a href=\"#src-2\">C2</a></small></li></ul><h2>Open questions</h2><ul><li>What meeting time and two participant time zones should the shared test scenario use?</li><li>What counts as an acceptable completion threshold for each approach?</li></ul><h2>Evidence supplied</h2><ol><li id=\"src-1\"><b>C1</b> — New coordinators often discover a time-zone mismatch after sending an invite. They can confirm a displayed local time.</li><li id=\"src-2\"><b>C2</b> — Some coordinators want setup assistance. Others need an immediate editable preview. In this mock test no calendar writes are allowed.</li></ol></body></html>",
+  "attempts": 1,
+  "audit": [
+    {
+      "model": "gpt-6-sol",
+      "usage": {
+        "input_tokens": 14035,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 800,
+        "reasoning_output_tokens": 195
+      },
+      "tool_calls": 0,
+      "response_sha256": "4a967a0ef9bfa9f53e1ec0c70acd55e1661c408a9ba3571c58e8f751398e6a24"
+    }
+  ],
+  "elapsed_seconds": 21.07,
+  "verification_scope": "Synthetic acceptance pilot using signed-in OpenAI Codex. Human approval and live operational outcomes were outside this run."
+}

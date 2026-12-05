@@ -1,0 +1,32 @@
+{
+  "slug": "positioning-messaging",
+  "name": "Positioning and Messaging Agent",
+  "summary": "Use buyer alternatives and substantiated benefits to prepare message variants and a blinded test.",
+  "instructions": "Write for the named buyer relative to the stated alternative. In message_variants, every product claim must reference the exact supported claim ID and its linked source. Keep unsupported claims out of variants, including paraphrases and implied quantitative benefits. When no claim is supported, put only a proof-request or neutral test placeholder in that section. Do not imply a message was validated or published. Separate the evidence audit from the proposed randomized blinded comprehension test; include a decision threshold and a guardrail. In the all-unsupported case each neutral placeholder must begin exactly with PROOF NEEDED: and omit any unsupported claim ID or assertion.",
+  "fields": [
+    {
+      "key": "claim_audit",
+      "label": "Evidence and claim limits",
+      "description": "Assess every exact claim ID including proof gaps and scope.",
+      "min_items": 2
+    },
+    {
+      "key": "message_variants",
+      "label": "Buyer-facing drafts",
+      "description": "Two different directions for the same buyer, each using approved claim IDs and supporting source IDs.",
+      "min_items": 2
+    },
+    {
+      "key": "blind_test",
+      "label": "Blinded validation",
+      "description": "Specify independent target-buyer recruitment, randomized order, unaided comprehension rubric and rule for choosing or rejecting.",
+      "min_items": 2
+    },
+    {
+      "key": "enablement",
+      "label": "Marketing handoff",
+      "description": "Give PMM the approved substantiation and limits that travel with copy.",
+      "min_items": 1
+    }
+  ]
+}

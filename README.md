@@ -110,3 +110,7 @@ Every recommendation must include `{predicted_metric, predicted_delta, predicted
 - `canon/fy26-strategy.md` — the FY26 narrative distilled
 - `canon/metrics-canon.md` — canonical metric definitions mapped to BigQuery
 - `.cursor/skills/` — all 12 skill specifications
+
+## Product management lifecycle agents
+
+Seven OpenAI agents cover research planning, concept prototyping, acceptance criteria, delivery blockers, positioning, launch readiness and product retirement. The package includes a local browser workbench, detailed agent guides and recorded acceptance runs. [Open the agent suite](pm-lifecycle-agents/README.md) · [Review the verification results](pm-lifecycle-agents/verification/README.md)

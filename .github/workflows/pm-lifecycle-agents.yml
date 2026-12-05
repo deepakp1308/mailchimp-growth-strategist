@@ -1,0 +1,25 @@
+name: PM lifecycle agent acceptance
+on:
+  push:
+    paths: ['pm-lifecycle-agents/**', '.github/workflows/pm-lifecycle-agents.yml']
+  pull_request:
+    paths: ['pm-lifecycle-agents/**', '.github/workflows/pm-lifecycle-agents.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: pm-lifecycle-agents
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest discover -s tests -v

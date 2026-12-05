@@ -1,0 +1,38 @@
+{
+  "brief": "Prepare a delivery follow-up for the already committed reminder feature in a fictional scheduling pilot.",
+  "evidence": [
+    {
+      "id": "B1",
+      "text": "Integration lead owns the calendar sandbox quota issue. The promised quota decision was due on December 3 and is still missing."
+    },
+    {
+      "id": "B2",
+      "text": "No one has accepted ownership of localized reminder copy. Design asked engineering for a named decision owner by December 8."
+    }
+  ],
+  "facts": {
+    "as_of": "2026-12-05",
+    "blockers": [
+      {
+        "id": "BLK-1",
+        "summary": "Calendar sandbox quota",
+        "owner": "Integration lead",
+        "raised": "2026-12-01",
+        "due": "2026-12-03",
+        "state": "open",
+        "source": "B1",
+        "closure_source": null
+      },
+      {
+        "id": "BLK-2",
+        "summary": "Localized reminder copy",
+        "owner": "",
+        "raised": "2026-12-04",
+        "due": "2026-12-08",
+        "state": "open",
+        "source": "B2",
+        "closure_source": null
+      }
+    ]
+  }
+}

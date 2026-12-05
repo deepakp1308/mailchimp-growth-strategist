@@ -1,0 +1,32 @@
+{
+  "slug": "concept-prototype",
+  "name": "Concept and Prototype Agent",
+  "summary": "Compare two distinct solutions to one problem through screen-by-screen walkthroughs.",
+  "instructions": "Design two genuinely different interaction approaches for the exact same job and user. When approaches is empty, invent two competing mechanisms from the evidence and name each. When two approaches are supplied, bind A and B to them in order. For each screen step write a short screen title, precise user action, responsive UI state and visible completion cue. Use progressive disclosure, allow keyboard operation, and explicitly mark any simulated backend behavior. Test both with the same unassisted task, falsifying condition and observable success measure. Make no claims about a winning approach.",
+  "fields": [
+    {
+      "key": "alternatives",
+      "label": "Distinct assumptions",
+      "description": "Name each option and the different assumption it tests.",
+      "min_items": 2
+    },
+    {
+      "key": "concept_a_steps",
+      "label": "First walkthrough",
+      "description": "Three sequential screens with an action and a visible next state.",
+      "min_items": 3
+    },
+    {
+      "key": "concept_b_steps",
+      "label": "Second walkthrough",
+      "description": "Three sequential screens with an action and a visible next state.",
+      "min_items": 3
+    },
+    {
+      "key": "comparison",
+      "label": "Comparison protocol",
+      "description": "Use common task, count completion or errors, counterbalance order and specify what would disconfirm each assumption.",
+      "min_items": 2
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product lifecycle workbench</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to agent</a>
+<header class="mast"><div class="mastbrand"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span> Product lifecycle workbench</div><span class="local"><i aria-hidden="true"></i> Local workspace</span></header>
+<div class="layout">
+<aside><h2>Lifecycle agents</h2><nav aria-label="Lifecycle agents" id="agentnav"></nav></aside>
+<main id="main">
+<header class="intro"><h1 id="agentname">Product lifecycle workbench</h1><p id="description" class="lead"></p><a id="guide" class="guide" target="_blank" rel="noopener">Read agent guide ↗</a></header>
+<div class="tabs" role="tablist" aria-label="Agent workspace"><button role="tab" aria-controls="intakepanel" aria-selected="true" id="tab-intake">Case intake</button><button role="tab" aria-controls="resultpanel" aria-selected="false" id="tab-result" tabindex="-1">Deliverable</button><button role="tab" aria-controls="historypanel" aria-selected="false" id="tab-history" tabindex="-1">Run history</button></div>
+<p class="status" id="status" role="status" aria-live="polite" hidden></p>
+<section id="intakepanel" role="tabpanel" aria-labelledby="tab-intake">
+<div class="panel"><div class="panelhead"><div><h2>Case file</h2><p>Give the agent a decision to prepare and evidence it can cite.</p></div><button id="resetcase" class="quiet">Restore example</button></div>
+<div id="guided">
+<label for="brief">Decision brief</label><textarea id="brief" class="humaninput" aria-label="Decision brief"></textarea>
+<details><summary id="sourcecount">Source evidence</summary><div id="sourcefields" class="formfields"></div><button type="button" id="addsource" class="secondary">Add evidence</button></details>
+<details><summary id="factcount">Decision facts</summary><div id="factfields" class="formfields"></div></details>
+</div>
+<details id="advanced"><summary>Edit case JSON</summary><label for="casejson">Complete case file</label><textarea id="casejson" spellcheck="false" autocomplete="off" aria-describedby="casehelp"></textarea></details>
+<details id="casehelp"><summary>Case format and deliverable</summary><p>The brief describes your request. Each evidence item has a unique ID and text. The facts object supplies the structured fields required by this agent. Start from the example to see the expected types.</p><ul id="expected"></ul></details>
+<details><summary>Import a GitHub issue</summary><form id="importform"><label for="issueurl">Issue URL</label><div class="importrow"><input id="issueurl" type="url" required placeholder="https://github.com/owner/repo/issues/123"><button id="import" type="submit" class="secondary">Add as evidence</button></div><p>Review the imported text in the case file before running the agent.</p></form></details>
+</div>
+<div class="panel runpanel"><div class="panelhead"><div><h2>Run the agent</h2><p>The selected provider receives the case file. Successful runs are saved to local history.</p></div></div>
+<div class="runcontrols"><div><label for="provider">Provider</label><select id="provider"><option value="codex">Signed-in OpenAI Codex</option><option value="openai">OpenAI Responses API</option></select></div><div><label for="model">Model <span>(optional)</span></label><input type="text" id="model" placeholder="Provider default"></div><button id="run" class="primary" type="button">Run agent <span aria-hidden="true">→</span></button></div>
+<p class="busy" id="busy" role="status" hidden>Waiting for the model and validating the deliverable…</p>
+</div>
+<div class="prior"><div><h2>Verified example</h2><p>Inspect the saved acceptance run for the sample case.</p></div><button type="button" id="loadsample" class="secondary">Open example</button></div>
+</section>
+<section id="resultpanel" role="tabpanel" aria-labelledby="tab-result" hidden><div id="resultempty" class="empty">Run this agent or open its verified example to inspect a deliverable.</div><div id="resultcontent" hidden>
+<div class="panel resulthead"><p id="origin" class="kicker"></p><h2 id="decision"></h2><p id="runmeta"></p><div class="buttons"><button id="download" class="secondary">Download JSON</button><button id="downloadhtml" class="secondary">Download HTML</button></div></div>
+<div class="panel" id="handoffregion" hidden><h2>Hand off to another agent</h2><p>Attach the decision and cited statements to another case as a prior recommendation. Review the destination’s brief and facts before running it.</p><div class="importrow assignment"><label for="destination">Destination</label><select id="destination"></select><button type="button" id="attach" class="secondary">Add to case</button></div></div>
+<div class="panel" id="artifactregion" hidden><h2>Rendered deliverable</h2><iframe id="artifact" title="Agent deliverable preview" sandbox referrerpolicy="no-referrer"></iframe></div>
+<div class="panel"><h2>Decision record</h2><div id="sections"></div><div id="questions"></div></div></div>
+</section>
+<section id="historypanel" role="tabpanel" aria-labelledby="tab-history" hidden><div class="panel"><div class="panelhead"><div><h2>Local runs</h2><p>Completed runs for the selected agent.</p></div><button type="button" class="quiet" id="refresh">Refresh</button></div><div id="history"></div></div></section>
+</main></div>
+</body></html>

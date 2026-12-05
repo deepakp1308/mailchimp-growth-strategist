@@ -1,0 +1,130 @@
+{
+  "id": "7d2e453f1fcb49af97f02a6e0cee8dd6",
+  "agent": "positioning-messaging",
+  "provider": "codex",
+  "model": "gpt-6-sol",
+  "input_sha256": "f988fcea69281a7f984a625d45b18928b3e98aeb780a2f2e329388781483a688",
+  "created_at": "2026-12-05T22:20:19.809591+00:00",
+  "case": {
+    "brief": "Prepare value proposition options for an appointment coordinator deciding whether to replace template spreadsheets. This is a fictional case.",
+    "evidence": [
+      {
+        "id": "M1",
+        "text": "A witnessed prototype test showed a side-by-side time-zone preview before confirmation. No task-speed or conversion study has been conducted."
+      },
+      {
+        "id": "M2",
+        "text": "Buyer interviews in this fictional brief describe checking calendar times in a spreadsheet manually."
+      }
+    ],
+    "facts": {
+      "buyer": "Appointment coordinators",
+      "alternative": "Manual spreadsheet cross-check",
+      "claims": [
+        {
+          "id": "CLM-1",
+          "statement": "Preview both participants’ local times before confirming",
+          "proof": "M1"
+        },
+        {
+          "id": "CLM-2",
+          "statement": "Cuts scheduling time in half",
+          "proof": null
+        }
+      ]
+    }
+  },
+  "result": {
+    "decision": "READY_FOR_BLIND_TEST: The witnessed prototype supports a narrowly scoped time-zone preview claim for appointment coordinators comparing it with manual spreadsheet cross-checks. The scheduling-speed claim lacks proof. The drafts and test below are proposals; no validation or publication has occurred.",
+    "sections": {
+      "claim_audit": [
+        {
+          "text": "CLM-1, “Preview both participants’ local times before confirming,” is supported by M1 only as a feature witnessed in a prototype. M1 does not establish availability in a released product or a scheduling outcome.",
+          "evidence_ids": [
+            "M1"
+          ]
+        },
+        {
+          "text": "CLM-2, “Cuts scheduling time in half,” is unsupported. M1 explicitly says no task-speed study has been conducted, so this claim must stay out of buyer-facing copy.",
+          "evidence_ids": [
+            "M1"
+          ]
+        },
+        {
+          "text": "M2 supports using manual spreadsheet checking as context for this buyer; it does not show that coordinators prefer or would switch to the prototype.",
+          "evidence_ids": [
+            "M2"
+          ]
+        }
+      ],
+      "message_variants": [
+        {
+          "text": "PROPOSED draft A, feature-first: “For appointment coordinators who manually cross-check times in spreadsheets: CLM-1 — Preview both participants’ local times before confirming.” Source: M1, witnessed prototype.",
+          "evidence_ids": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "text": "PROPOSED draft B, decision-first: “Before confirming an appointment, appointment coordinators can assess this prototype feature alongside their manual spreadsheet cross-check: CLM-1 — Preview both participants’ local times before confirming.” Source: M1, witnessed prototype.",
+          "evidence_ids": [
+            "M1",
+            "M2"
+          ]
+        }
+      ],
+      "blind_test": [
+        {
+          "text": "PROPOSED recruitment and procedure: Recruit appointment coordinators independently of the interviews and prototype test. Show both drafts without identifying their authors, randomize which appears first, and ask each participant to explain each draft unaided.",
+          "evidence_ids": [
+            "M1",
+            "M2"
+          ]
+        },
+        {
+          "text": "PROPOSED rubric and decision rule: Count a response as accurate only if it identifies a preview of both participants’ local times before confirmation without asserting a speed improvement or released-product availability. Choose a draft only if at least 70% of participants understand it accurately and it exceeds the other draft by at least 10 percentage points; otherwise revise and retest.",
+          "evidence_ids": [
+            "M1"
+          ]
+        },
+        {
+          "text": "PROPOSED guardrail: Reject either draft if more than 10% of participants infer that scheduling time is halved or that the feature is already released. Record those inferences separately from accurate comprehension.",
+          "evidence_ids": [
+            "M1"
+          ]
+        }
+      ],
+      "enablement": [
+        {
+          "text": "PROPOSED PMM handoff: Carry CLM-1 with M1’s witnessed-prototype substantiation and that scope in the copy review. Carry M2 only as context for coordinators’ manual spreadsheet checking. Exclude CLM-2 and any speed, conversion, or released-product assertion pending separate proof.",
+          "evidence_ids": [
+            "M1",
+            "M2"
+          ]
+        }
+      ]
+    },
+    "open_questions": [
+      "Is the preview available in a released product, or only in the witnessed prototype?",
+      "Will a task-speed study be conducted before CLM-2 is reconsidered?"
+    ]
+  },
+  "artifact": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Positioning Messaging</title>\n<style>body{font:16px/1.55 system-ui;color:#183c38;max-width:960px;margin:auto;padding:2rem;background:#fcfbf7}h1,h2{line-height:1.2}h2{margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #abbcb1;padding:.5rem;text-align:left;overflow-wrap:anywhere}.table{overflow:auto}a{color:#07594c}li{margin:.5rem 0}summary{cursor:pointer}.alternatives{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}article,details{border:1px solid #b3c5bb;padding:.6rem}small{white-space:normal}@media print{body{max-width:none;padding:0}}</style></head>\n<body><h1>Positioning Messaging</h1><p>Prepare value proposition options for an appointment coordinator deciding whether to replace template spreadsheets. This is a fictional case.</p><h2>Recommendation</h2><p>READY_FOR_BLIND_TEST: The witnessed prototype supports a narrowly scoped time-zone preview claim for appointment coordinators comparing it with manual spreadsheet cross-checks. The scheduling-speed claim lacks proof. The drafts and test below are proposals; no validation or publication has occurred.</p><h2>Case facts</h2><div class=\"table\"><table><thead><tr><th scope=\"col\">Claim</th><th scope=\"col\">Proposed statement</th><th scope=\"col\">Proof supplied</th><th scope=\"col\">Allowed use</th></tr></thead><tbody><tr><td>CLM-1</td><td>Preview both participants’ local times before confirming</td><td>M1</td><td>Draft for testing</td></tr><tr><td>CLM-2</td><td>Cuts scheduling time in half</td><td>None</td><td>Research hypothesis only</td></tr></tbody></table></div><h2>Claim Audit</h2><ul><li>CLM-1, “Preview both participants’ local times before confirming,” is supported by M1 only as a feature witnessed in a prototype. M1 does not establish availability in a released product or a scheduling outcome. <small><a href=\"#src-1\">M1</a></small></li><li>CLM-2, “Cuts scheduling time in half,” is unsupported. M1 explicitly says no task-speed study has been conducted, so this claim must stay out of buyer-facing copy. <small><a href=\"#src-1\">M1</a></small></li><li>M2 supports using manual spreadsheet checking as context for this buyer; it does not show that coordinators prefer or would switch to the prototype. <small><a href=\"#src-2\">M2</a></small></li></ul><h2>Message Variants</h2><ul><li>PROPOSED draft A, feature-first: “For appointment coordinators who manually cross-check times in spreadsheets: CLM-1 — Preview both participants’ local times before confirming.” Source: M1, witnessed prototype. <small><a href=\"#src-1\">M1</a> <a href=\"#src-2\">M2</a></small></li><li>PROPOSED draft B, decision-first: “Before confirming an appointment, appointment coordinators can assess this prototype feature alongside their manual spreadsheet cross-check: CLM-1 — Preview both participants’ local times before confirming.” Source: M1, witnessed prototype. <small><a href=\"#src-1\">M1</a> <a href=\"#src-2\">M2</a></small></li></ul><h2>Blind Test</h2><ul><li>PROPOSED recruitment and procedure: Recruit appointment coordinators independently of the interviews and prototype test. Show both drafts without identifying their authors, randomize which appears first, and ask each participant to explain each draft unaided. <small><a href=\"#src-1\">M1</a> <a href=\"#src-2\">M2</a></small></li><li>PROPOSED rubric and decision rule: Count a response as accurate only if it identifies a preview of both participants’ local times before confirmation without asserting a speed improvement or released-product availability. Choose a draft only if at least 70% of participants understand it accurately and it exceeds the other draft by at least 10 percentage points; otherwise revise and retest. <small><a href=\"#src-1\">M1</a></small></li><li>PROPOSED guardrail: Reject either draft if more than 10% of participants infer that scheduling time is halved or that the feature is already released. Record those inferences separately from accurate comprehension. <small><a href=\"#src-1\">M1</a></small></li></ul><h2>Enablement</h2><ul><li>PROPOSED PMM handoff: Carry CLM-1 with M1’s witnessed-prototype substantiation and that scope in the copy review. Carry M2 only as context for coordinators’ manual spreadsheet checking. Exclude CLM-2 and any speed, conversion, or released-product assertion pending separate proof. <small><a href=\"#src-1\">M1</a> <a href=\"#src-2\">M2</a></small></li></ul><h2>Open questions</h2><ul><li>Is the preview available in a released product, or only in the witnessed prototype?</li><li>Will a task-speed study be conducted before CLM-2 is reconsidered?</li></ul><h2>Evidence supplied</h2><ol><li id=\"src-1\"><b>M1</b> — A witnessed prototype test showed a side-by-side time-zone preview before confirmation. No task-speed or conversion study has been conducted.</li><li id=\"src-2\"><b>M2</b> — Buyer interviews in this fictional brief describe checking calendar times in a spreadsheet manually.</li></ol></body></html>",
+  "attempts": 1,
+  "audit": [
+    {
+      "model": "gpt-6-sol",
+      "usage": {
+        "input_tokens": 14077,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1118,
+        "reasoning_output_tokens": 348
+      },
+      "tool_calls": 0,
+      "response_sha256": "c45cb2d2af6bb50e1b2405653e3bc7347170d295c61e2b92618fd7e98861ff30"
+    }
+  ],
+  "elapsed_seconds": 54.55,
+  "verification_scope": "Synthetic acceptance pilot using signed-in OpenAI Codex. Human approval and live operational outcomes were outside this run."
+}

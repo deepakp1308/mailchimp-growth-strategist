@@ -1,0 +1,155 @@
+{
+  "id": "6ca28bef47504d298823ca310f7ecc00",
+  "agent": "migration-retirement",
+  "provider": "codex",
+  "model": "gpt-6-sol",
+  "input_sha256": "c9bf977268805ae7b61e9cd0dfcde0c9bdb3deef204eeb0d73e3d1d04938e2ad",
+  "created_at": "2026-12-05T22:21:23.582198+00:00",
+  "case": {
+    "brief": "Decide whether to retire a fictional legacy schedule editor after a partial migration. Prepare the review record without modifying accounts.",
+    "evidence": [
+      {
+        "id": "G1",
+        "text": "Standard cohort: 36 of 40 eligible accounts migrated. 76 of 80 critical tasks succeeded, parity is complete, and no critical incidents were reported."
+      },
+      {
+        "id": "G2",
+        "text": "Advanced cohort: just 2 of 12 accounts migrated. Custom work-week parity is missing. Four of four pilot tasks passed; there were no critical incidents."
+      },
+      {
+        "id": "G3",
+        "text": "The service owner requests sunset. The recovery rehearsal passed. The agreed task-success floor is 90% in every cohort and the critical incident limit is zero."
+      }
+    ],
+    "facts": {
+      "requested_action": "sunset",
+      "sunset_owner": "Scheduling service owner",
+      "recovery_tested": true,
+      "min_task_success_pct": 90,
+      "max_critical_incidents": 0,
+      "cohorts": [
+        {
+          "id": "STANDARD",
+          "eligible": 40,
+          "migrated": 36,
+          "parity_complete": true,
+          "attempts": 80,
+          "successes": 76,
+          "critical_incidents": 0,
+          "source": "G1"
+        },
+        {
+          "id": "ADVANCED",
+          "eligible": 12,
+          "migrated": 2,
+          "parity_complete": false,
+          "attempts": 4,
+          "successes": 4,
+          "critical_incidents": 0,
+          "source": "G2"
+        }
+      ]
+    }
+  },
+  "result": {
+    "decision": "HOLD_MIGRATION — STANDARD meets the parity, task-success and incident guardrails, but migration is partial. ADVANCED lacks custom work-week parity and has only four observed pilot tasks. The supplied evidence does not support safe retirement of the legacy editor.",
+    "sections": {
+      "cohort_review": [
+        {
+          "text": "STANDARD: 36/40 eligible accounts migrated; critical-task success was 76/80 (95%); parity is complete; zero critical incidents were reported. This is a healthy observed wave, with four eligible accounts still unmigrated.",
+          "evidence_ids": [
+            "G1",
+            "G3"
+          ]
+        },
+        {
+          "text": "ADVANCED: 2/12 eligible accounts migrated; pilot-task success was 4/4 (100%); custom work-week parity is missing; zero critical incidents were reported. Outcomes for the other eligible accounts are unknown.",
+          "evidence_ids": [
+            "G2",
+            "G3"
+          ]
+        }
+      ],
+      "wave_plan": [
+        {
+          "text": "Proposal: Keep STANDARD ahead of ADVANCED in the migration sequence. Before another STANDARD wave, review its remaining four eligible accounts at a phase gate requiring complete parity, at least 90% task success in that cohort, and zero critical incidents.",
+          "evidence_ids": [
+            "G1",
+            "G3"
+          ]
+        },
+        {
+          "text": "Proposal: Hold the ADVANCED wave until custom work-week parity is complete. At its phase gate, require at least 90% task success in ADVANCED and zero critical incidents; set a sufficient observation threshold before treating the four pilot tasks as evidence for expansion.",
+          "evidence_ids": [
+            "G2",
+            "G3"
+          ]
+        },
+        {
+          "text": "G3 reports that a recovery rehearsal passed. Proposal: Rehearse rollback for the next planned wave, confirm access to each account’s prior schedule state, and stop or recover the wave if a phase gate fails. No new rehearsal or recovery is claimed here.",
+          "evidence_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ]
+        }
+      ],
+      "communications": [
+        {
+          "text": "Proposal for STANDARD customers: Explain the migration’s purpose, which editor experience would change in a future wave, and how to reach support or access the prior schedule state if help or recovery is needed. Give the four eligible unmigrated accounts their intended next-step timing once decided.",
+          "evidence_ids": [
+            "G1"
+          ]
+        },
+        {
+          "text": "Proposal for ADVANCED customers: Explain that migration is on hold because custom work-week parity is missing, describe what would change only after that gap is resolved, and provide a support and prior-state access path before any future wave.",
+          "evidence_ids": [
+            "G2"
+          ]
+        },
+        {
+          "text": "Proposal for support: Share the cohort-specific status, the 90% task-success and zero-critical-incident guardrails, the escalation path for recovery, and instructions for locating prior schedule state once the access method is confirmed.",
+          "evidence_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ]
+        }
+      ],
+      "sunset_record": [
+        {
+          "text": "Decision record proposal: The Scheduling service owner is the accountable decision owner and has requested sunset. Record HOLD_MIGRATION now. A proposed next-transition threshold is complete parity and at least 90% task success with zero critical incidents in each cohort, plus a defined observation threshold, confirmed prior-state access, and wave-specific rollback rehearsal. The Scheduling service owner must approve the next transition; any additional required approvers are unknown. Neither partial migration nor a healthy STANDARD wave establishes safe product retirement.",
+          "evidence_ids": [
+            "G1",
+            "G2",
+            "G3"
+          ]
+        }
+      ]
+    },
+    "open_questions": [
+      "When will custom work-week parity be complete for ADVANCED?",
+      "What observation count and migration coverage are required before each cohort can pass its next phase gate or the legacy editor can be retired?",
+      "How will customers and support access prior schedule state, and for how long?",
+      "Are approvals beyond the Scheduling service owner required for the next transition or eventual sunset?"
+    ]
+  },
+  "artifact": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Migration Retirement</title>\n<style>body{font:16px/1.55 system-ui;color:#183c38;max-width:960px;margin:auto;padding:2rem;background:#fcfbf7}h1,h2{line-height:1.2}h2{margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #abbcb1;padding:.5rem;text-align:left;overflow-wrap:anywhere}.table{overflow:auto}a{color:#07594c}li{margin:.5rem 0}summary{cursor:pointer}.alternatives{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}article,details{border:1px solid #b3c5bb;padding:.6rem}small{white-space:normal}@media print{body{max-width:none;padding:0}}</style></head>\n<body><h1>Migration Retirement</h1><p>Decide whether to retire a fictional legacy schedule editor after a partial migration. Prepare the review record without modifying accounts.</p><h2>Recommendation</h2><p>HOLD_MIGRATION — STANDARD meets the parity, task-success and incident guardrails, but migration is partial. ADVANCED lacks custom work-week parity and has only four observed pilot tasks. The supplied evidence does not support safe retirement of the legacy editor.</p><h2>Case facts</h2><div class=\"table\"><table><thead><tr><th scope=\"col\">Cohort</th><th scope=\"col\">Migrated / eligible</th><th scope=\"col\">Critical task successes / attempts</th><th scope=\"col\">Parity</th><th scope=\"col\">Incidents</th><th scope=\"col\">Evidence</th></tr></thead><tbody><tr><td>STANDARD</td><td>36 / 40</td><td>76 / 80</td><td>Complete</td><td>0</td><td>G1</td></tr><tr><td>ADVANCED</td><td>2 / 12</td><td>4 / 4</td><td>Open</td><td>0</td><td>G2</td></tr></tbody></table></div><h2>Cohort Review</h2><ul><li>STANDARD: 36/40 eligible accounts migrated; critical-task success was 76/80 (95%); parity is complete; zero critical incidents were reported. This is a healthy observed wave, with four eligible accounts still unmigrated. <small><a href=\"#src-1\">G1</a> <a href=\"#src-3\">G3</a></small></li><li>ADVANCED: 2/12 eligible accounts migrated; pilot-task success was 4/4 (100%); custom work-week parity is missing; zero critical incidents were reported. Outcomes for the other eligible accounts are unknown. <small><a href=\"#src-2\">G2</a> <a href=\"#src-3\">G3</a></small></li></ul><h2>Wave Plan</h2><ul><li>Proposal: Keep STANDARD ahead of ADVANCED in the migration sequence. Before another STANDARD wave, review its remaining four eligible accounts at a phase gate requiring complete parity, at least 90% task success in that cohort, and zero critical incidents. <small><a href=\"#src-1\">G1</a> <a href=\"#src-3\">G3</a></small></li><li>Proposal: Hold the ADVANCED wave until custom work-week parity is complete. At its phase gate, require at least 90% task success in ADVANCED and zero critical incidents; set a sufficient observation threshold before treating the four pilot tasks as evidence for expansion. <small><a href=\"#src-2\">G2</a> <a href=\"#src-3\">G3</a></small></li><li>G3 reports that a recovery rehearsal passed. Proposal: Rehearse rollback for the next planned wave, confirm access to each account’s prior schedule state, and stop or recover the wave if a phase gate fails. No new rehearsal or recovery is claimed here. <small><a href=\"#src-1\">G1</a> <a href=\"#src-2\">G2</a> <a href=\"#src-3\">G3</a></small></li></ul><h2>Communications</h2><ul><li>Proposal for STANDARD customers: Explain the migration’s purpose, which editor experience would change in a future wave, and how to reach support or access the prior schedule state if help or recovery is needed. Give the four eligible unmigrated accounts their intended next-step timing once decided. <small><a href=\"#src-1\">G1</a></small></li><li>Proposal for ADVANCED customers: Explain that migration is on hold because custom work-week parity is missing, describe what would change only after that gap is resolved, and provide a support and prior-state access path before any future wave. <small><a href=\"#src-2\">G2</a></small></li><li>Proposal for support: Share the cohort-specific status, the 90% task-success and zero-critical-incident guardrails, the escalation path for recovery, and instructions for locating prior schedule state once the access method is confirmed. <small><a href=\"#src-1\">G1</a> <a href=\"#src-2\">G2</a> <a href=\"#src-3\">G3</a></small></li></ul><h2>Sunset Record</h2><ul><li>Decision record proposal: The Scheduling service owner is the accountable decision owner and has requested sunset. Record HOLD_MIGRATION now. A proposed next-transition threshold is complete parity and at least 90% task success with zero critical incidents in each cohort, plus a defined observation threshold, confirmed prior-state access, and wave-specific rollback rehearsal. The Scheduling service owner must approve the next transition; any additional required approvers are unknown. Neither partial migration nor a healthy STANDARD wave establishes safe product retirement. <small><a href=\"#src-1\">G1</a> <a href=\"#src-2\">G2</a> <a href=\"#src-3\">G3</a></small></li></ul><h2>Open questions</h2><ul><li>When will custom work-week parity be complete for ADVANCED?</li><li>What observation count and migration coverage are required before each cohort can pass its next phase gate or the legacy editor can be retired?</li><li>How will customers and support access prior schedule state, and for how long?</li><li>Are approvals beyond the Scheduling service owner required for the next transition or eventual sunset?</li></ul><h2>Evidence supplied</h2><ol><li id=\"src-1\"><b>G1</b> — Standard cohort: 36 of 40 eligible accounts migrated. 76 of 80 critical tasks succeeded, parity is complete, and no critical incidents were reported.</li><li id=\"src-2\"><b>G2</b> — Advanced cohort: just 2 of 12 accounts migrated. Custom work-week parity is missing. Four of four pilot tasks passed; there were no critical incidents.</li><li id=\"src-3\"><b>G3</b> — The service owner requests sunset. The recovery rehearsal passed. The agreed task-success floor is 90% in every cohort and the critical incident limit is zero.</li></ol></body></html>",
+  "attempts": 1,
+  "audit": [
+    {
+      "model": "gpt-6-sol",
+      "usage": {
+        "input_tokens": 14181,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1109,
+        "reasoning_output_tokens": 337
+      },
+      "tool_calls": 0,
+      "response_sha256": "371bacdb609472a6ae1a07e8d7c8572f30074667c130ae2d3017ab025885b096"
+    }
+  ],
+  "elapsed_seconds": 35.26,
+  "verification_scope": "Synthetic acceptance pilot using signed-in OpenAI Codex. Human approval and live operational outcomes were outside this run."
+}

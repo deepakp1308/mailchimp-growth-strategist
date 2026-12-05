@@ -1,0 +1,139 @@
+{
+  "id": "08c604ade8c140f49f55870d07b7028d",
+  "agent": "requirements-acceptance",
+  "provider": "codex",
+  "model": "gpt-6-sol",
+  "input_sha256": "c5390655401dff724f95aee2a011ad63389ee3f7aaa250cfcdd8475bad25e4b9",
+  "created_at": "2026-12-05T22:18:56.385808+00:00",
+  "case": {
+    "brief": "Write a release-one acceptance contract for a fictional scheduler’s meeting preview. The team wants something it can review at kickoff.",
+    "evidence": [
+      {
+        "id": "P1",
+        "text": "The selected concept displays both attendees’ local times before confirmation and permits changing the organizer’s time zone."
+      },
+      {
+        "id": "P2",
+        "text": "Invitations must never be sent from the preview. The owner has not decided how to represent an unknown attendee time zone."
+      }
+    ],
+    "facts": {
+      "decision_owner": "Scheduling PM",
+      "in_scope": [
+        "Preview both local times",
+        "Change organizer time zone"
+      ],
+      "out_of_scope": [
+        "Send invitations",
+        "Bulk events"
+      ],
+      "requirements": [
+        {
+          "id": "REQ-1",
+          "behavior": "Show both local times before confirmation",
+          "state": "agreed",
+          "source": "P1"
+        },
+        {
+          "id": "REQ-2",
+          "behavior": "Handle an unknown attendee time zone",
+          "state": "unresolved",
+          "source": "P2"
+        }
+      ]
+    }
+  },
+  "result": {
+    "decision": "HOLD_FOR_CLARIFICATION: The selected preview concept is ready for kickoff review, but REQ-2 cannot be finalized until the Scheduling PM decides how an unknown attendee time zone should appear.",
+    "sections": {
+      "scope_contract": [
+        {
+          "text": "Current agreed scope: release one previews both attendees’ local times before confirmation and lets the organizer change their time zone. The Scheduling PM is the accountable decision owner.",
+          "evidence_ids": [
+            "P1"
+          ]
+        },
+        {
+          "text": "Excluded scope: sending invitations and bulk events. Invitations must never be sent from the preview.",
+          "evidence_ids": [
+            "P2"
+          ]
+        }
+      ],
+      "acceptance_tests": [
+        {
+          "text": "REQ-1 — Agreed happy path. Given a meeting with known time zones for both attendees, when the organizer opens the preview before confirmation, then both attendees’ local times are visible.",
+          "evidence_ids": [
+            "P1"
+          ]
+        },
+        {
+          "text": "REQ-1 — Proposed boundary criterion. Given the preview is open and both attendee time zones are known, when the organizer changes their time zone, then the preview visibly reflects the selected organizer time zone before confirmation and sends no invitation.",
+          "evidence_ids": [
+            "P1",
+            "P2"
+          ]
+        },
+        {
+          "text": "REQ-2 — Provisional unknown-zone criterion. Given an attendee’s time zone is unknown, when the organizer opens the preview, then the attendee’s time is visibly marked as unavailable rather than displayed as a computed local time. The Scheduling PM must approve the representation.",
+          "evidence_ids": [
+            "P2"
+          ]
+        },
+        {
+          "text": "REQ-2 — Provisional edge criterion. Given an attendee’s time zone is unknown and the preview is open, when the organizer changes their time zone, then the attendee’s time remains visibly marked as unavailable and no invitation is sent. The Scheduling PM must approve this behavior.",
+          "evidence_ids": [
+            "P1",
+            "P2"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "text": "Unknown attendee time zone: its representation is unresolved, so REQ-2 criteria are provisional. Proposed owner: Scheduling PM; the decision affects preview copy and acceptance tests.",
+          "evidence_ids": [
+            "P2"
+          ]
+        },
+        {
+          "text": "Organizer time-zone changes: the expected preview update is a proposed criterion, while the supplied evidence specifies only that changing the zone is permitted. Proposed owner: Scheduling PM; engineering needs the display rule before final sign-off.",
+          "evidence_ids": [
+            "P1"
+          ]
+        }
+      ],
+      "handoff": [
+        {
+          "text": "Proposed handoff: engineering reviews the included and excluded scope and the four Given/When/Then cases at kickoff; a backlog refinement owner records the Scheduling PM’s decisions and updates provisional REQ-2 criteria. Scheduling PM sign-off is still needed before the contract is final.",
+          "evidence_ids": [
+            "P1",
+            "P2"
+          ]
+        }
+      ]
+    },
+    "open_questions": [
+      "Scheduling PM: How should the preview represent an unknown attendee time zone?",
+      "Scheduling PM: What exactly should change in the preview when the organizer selects a different time zone?",
+      "Who is the human backlog refinement owner?"
+    ]
+  },
+  "artifact": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Requirements Acceptance</title>\n<style>body{font:16px/1.55 system-ui;color:#183c38;max-width:960px;margin:auto;padding:2rem;background:#fcfbf7}h1,h2{line-height:1.2}h2{margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #abbcb1;padding:.5rem;text-align:left;overflow-wrap:anywhere}.table{overflow:auto}a{color:#07594c}li{margin:.5rem 0}summary{cursor:pointer}.alternatives{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}article,details{border:1px solid #b3c5bb;padding:.6rem}small{white-space:normal}@media print{body{max-width:none;padding:0}}</style></head>\n<body><h1>Requirements Acceptance</h1><p>Write a release-one acceptance contract for a fictional scheduler’s meeting preview. The team wants something it can review at kickoff.</p><h2>Recommendation</h2><p>HOLD_FOR_CLARIFICATION: The selected preview concept is ready for kickoff review, but REQ-2 cannot be finalized until the Scheduling PM decides how an unknown attendee time zone should appear.</p><h2>Case facts</h2><div class=\"table\"><table><thead><tr><th scope=\"col\">ID</th><th scope=\"col\">Requested behavior</th><th scope=\"col\">Agreement</th><th scope=\"col\">Evidence</th></tr></thead><tbody><tr><td>REQ-1</td><td>Show both local times before confirmation</td><td>agreed</td><td>P1</td></tr><tr><td>REQ-2</td><td>Handle an unknown attendee time zone</td><td>unresolved</td><td>P2</td></tr></tbody></table></div><h2>Scope Contract</h2><ul><li>Current agreed scope: release one previews both attendees’ local times before confirmation and lets the organizer change their time zone. The Scheduling PM is the accountable decision owner. <small><a href=\"#src-1\">P1</a></small></li><li>Excluded scope: sending invitations and bulk events. Invitations must never be sent from the preview. <small><a href=\"#src-2\">P2</a></small></li></ul><h2>Acceptance Tests</h2><ul><li>REQ-1 — Agreed happy path. Given a meeting with known time zones for both attendees, when the organizer opens the preview before confirmation, then both attendees’ local times are visible. <small><a href=\"#src-1\">P1</a></small></li><li>REQ-1 — Proposed boundary criterion. Given the preview is open and both attendee time zones are known, when the organizer changes their time zone, then the preview visibly reflects the selected organizer time zone before confirmation and sends no invitation. <small><a href=\"#src-1\">P1</a> <a href=\"#src-2\">P2</a></small></li><li>REQ-2 — Provisional unknown-zone criterion. Given an attendee’s time zone is unknown, when the organizer opens the preview, then the attendee’s time is visibly marked as unavailable rather than displayed as a computed local time. The Scheduling PM must approve the representation. <small><a href=\"#src-2\">P2</a></small></li><li>REQ-2 — Provisional edge criterion. Given an attendee’s time zone is unknown and the preview is open, when the organizer changes their time zone, then the attendee’s time remains visibly marked as unavailable and no invitation is sent. The Scheduling PM must approve this behavior. <small><a href=\"#src-1\">P1</a> <a href=\"#src-2\">P2</a></small></li></ul><h2>Risks</h2><ul><li>Unknown attendee time zone: its representation is unresolved, so REQ-2 criteria are provisional. Proposed owner: Scheduling PM; the decision affects preview copy and acceptance tests. <small><a href=\"#src-2\">P2</a></small></li><li>Organizer time-zone changes: the expected preview update is a proposed criterion, while the supplied evidence specifies only that changing the zone is permitted. Proposed owner: Scheduling PM; engineering needs the display rule before final sign-off. <small><a href=\"#src-1\">P1</a></small></li></ul><h2>Handoff</h2><ul><li>Proposed handoff: engineering reviews the included and excluded scope and the four Given/When/Then cases at kickoff; a backlog refinement owner records the Scheduling PM’s decisions and updates provisional REQ-2 criteria. Scheduling PM sign-off is still needed before the contract is final. <small><a href=\"#src-1\">P1</a> <a href=\"#src-2\">P2</a></small></li></ul><h2>Open questions</h2><ul><li>Scheduling PM: How should the preview represent an unknown attendee time zone?</li><li>Scheduling PM: What exactly should change in the preview when the organizer selects a different time zone?</li><li>Who is the human backlog refinement owner?</li></ul><h2>Evidence supplied</h2><ol><li id=\"src-1\"><b>P1</b> — The selected concept displays both attendees’ local times before confirmation and permits changing the organizer’s time zone.</li><li id=\"src-2\"><b>P2</b> — Invitations must never be sent from the preview. The owner has not decided how to represent an unknown attendee time zone.</li></ol></body></html>",
+  "attempts": 1,
+  "audit": [
+    {
+      "model": "gpt-6-sol",
+      "usage": {
+        "input_tokens": 14062,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1072,
+        "reasoning_output_tokens": 361
+      },
+      "tool_calls": 0,
+      "response_sha256": "70bec9ea85a73b22ef529bffeb0e50c1b08fcf12d7b55406bc1eef9e8c645739"
+    }
+  ],
+  "elapsed_seconds": 26.66,
+  "verification_scope": "Synthetic acceptance pilot using signed-in OpenAI Codex. Human approval and live operational outcomes were outside this run."
+}

@@ -1,0 +1,35 @@
+{
+  "brief": "A fictional scheduling product team must decide whether to replace a confusing availability step. Prepare a one-week interview pilot; no customer outreach.",
+  "evidence": [
+    {
+      "id": "R1",
+      "text": "In eight synthetic usability sessions, three first-time coordinators exited at availability setup. One cited uncertainty about time zones. The others gave no reason."
+    },
+    {
+      "id": "R2",
+      "text": "The researcher can reach six first-time coordinators and two returning coordinators. Four and three interviews respectively are desired. Consent review is pending."
+    },
+    {
+      "id": "R3",
+      "text": "The PM owns the redesign decision. Existing workarounds and unrelated calendar-access failures are plausible explanations."
+    }
+  ],
+  "facts": {
+    "decision_owner": "Scheduling PM",
+    "consent": "pending",
+    "segments": [
+      {
+        "name": "First-time coordinators",
+        "quota": 4,
+        "available": 6,
+        "source": "R2"
+      },
+      {
+        "name": "Returning coordinators",
+        "quota": 3,
+        "available": 2,
+        "source": "R2"
+      }
+    ]
+  }
+}

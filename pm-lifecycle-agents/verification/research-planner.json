@@ -1,0 +1,164 @@
+{
+  "id": "5350931fc41746c69cb97152d72dd38d",
+  "agent": "research-planner",
+  "provider": "codex",
+  "model": "gpt-6-sol",
+  "input_sha256": "efffe95eca5f5c56743dda9477a8daa5145422d7565f6f925f9cb7644bef6bae",
+  "created_at": "2026-12-05T22:15:55.817116+00:00",
+  "case": {
+    "brief": "A fictional scheduling product team must decide whether to replace a confusing availability step. Prepare a one-week interview pilot; no customer outreach.",
+    "evidence": [
+      {
+        "id": "R1",
+        "text": "In eight synthetic usability sessions, three first-time coordinators exited at availability setup. One cited uncertainty about time zones. The others gave no reason."
+      },
+      {
+        "id": "R2",
+        "text": "The researcher can reach six first-time coordinators and two returning coordinators. Four and three interviews respectively are desired. Consent review is pending."
+      },
+      {
+        "id": "R3",
+        "text": "The PM owns the redesign decision. Existing workarounds and unrelated calendar-access failures are plausible explanations."
+      }
+    ],
+    "facts": {
+      "decision_owner": "Scheduling PM",
+      "consent": "pending",
+      "segments": [
+        {
+          "name": "First-time coordinators",
+          "quota": 4,
+          "available": 6,
+          "source": "R2"
+        },
+        {
+          "name": "Returning coordinators",
+          "quota": 3,
+          "available": 2,
+          "source": "R2"
+        }
+      ]
+    }
+  },
+  "result": {
+    "decision": "HOLD_FIELDWORK: Consent review is pending, and the reachable returning-coordinator pool is one below the desired target; the proposed one-week pilot remains unstarted.",
+    "sections": {
+      "study_design": [
+        {
+          "text": "Proposed decision test: The riskiest assumption is that confusion in availability setup caused the three observed exits; the Scheduling PM would use the pilot findings to decide whether to replace that step.",
+          "evidence_ids": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "text": "Proposed rival explanations: Existing workarounds or unrelated calendar-access failures could explain the exits; accounts linking exits to those causes rather than availability setup would reverse the case for replacement.",
+          "evidence_ids": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "text": "Proposed timebox: Reserve one week for a pilot only after consent review permits recruitment, with no outreach authorized by this plan.",
+          "evidence_ids": [
+            "R2"
+          ]
+        }
+      ],
+      "sample_plan": [
+        {
+          "text": "Proposed first-time segment: Six coordinators are reachable against a target of four, giving a reachable surplus of two; the consent-eligible count is unknown while review is pending.",
+          "evidence_ids": [
+            "R2"
+          ]
+        },
+        {
+          "text": "Proposed returning segment: Two coordinators are reachable against a target of three, giving a shortfall of one before consent eligibility is known.",
+          "evidence_ids": [
+            "R2"
+          ]
+        },
+        {
+          "text": "Proposed recruitment control: The researcher would confirm consent eligibility and offer an opt-out before any interview, while the Scheduling PM retains the redesign decision.",
+          "evidence_ids": [
+            "R2",
+            "R3"
+          ]
+        }
+      ],
+      "interview_guide": [
+        {
+          "text": "Proposed prompt: Tell me about the last time you set availability for a meeting, starting with what you were trying to schedule.",
+          "evidence_ids": [
+            "R1"
+          ]
+        },
+        {
+          "text": "Proposed prompt: What happened as you moved through availability setup that time, and where, if anywhere, did you pause or stop?",
+          "evidence_ids": [
+            "R1"
+          ]
+        },
+        {
+          "text": "Proposed prompt: What, if anything, did you do outside the scheduling product to finish that meeting arrangement?",
+          "evidence_ids": [
+            "R3"
+          ]
+        },
+        {
+          "text": "Proposed prompt: Think of a recent meeting arrangement that went smoothly; what did you do, and how did calendar access and time zones come into it, if at all?",
+          "evidence_ids": [
+            "R1",
+            "R3"
+          ]
+        }
+      ],
+      "handoff": [
+        {
+          "text": "Proposed handoff: Record anonymized, event-level notes with segment, observed task sequence, participant explanation, and any workaround or calendar-access failure, without claiming a cause for unexplained exits.",
+          "evidence_ids": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "text": "Proposed synthesis: The researcher would compare supporting and counterexample accounts across segments, flag attribution limits from the synthetic sessions, and give the Scheduling PM the evidence for the redesign decision.",
+          "evidence_ids": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        {
+          "text": "Outstanding consent: Mark all interviews as unstarted and all reachable candidates as consent-unconfirmed until the pending review resolves.",
+          "evidence_ids": [
+            "R2"
+          ]
+        }
+      ]
+    },
+    "open_questions": [
+      "What does the pending consent review permit for recruitment, interviews, notes, and opt-out?",
+      "Can a third returning coordinator be reached, or should the proposed target change?",
+      "What finding threshold would the Scheduling PM require before replacing the availability step?"
+    ]
+  },
+  "artifact": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Research Planner</title>\n<style>body{font:16px/1.55 system-ui;color:#183c38;max-width:960px;margin:auto;padding:2rem;background:#fcfbf7}h1,h2{line-height:1.2}h2{margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #abbcb1;padding:.5rem;text-align:left;overflow-wrap:anywhere}.table{overflow:auto}a{color:#07594c}li{margin:.5rem 0}summary{cursor:pointer}.alternatives{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}article,details{border:1px solid #b3c5bb;padding:.6rem}small{white-space:normal}@media print{body{max-width:none;padding:0}}</style></head>\n<body><h1>Research Planner</h1><p>A fictional scheduling product team must decide whether to replace a confusing availability step. Prepare a one-week interview pilot; no customer outreach.</p><h2>Recommendation</h2><p>HOLD_FIELDWORK: Consent review is pending, and the reachable returning-coordinator pool is one below the desired target; the proposed one-week pilot remains unstarted.</p><h2>Case facts</h2><div class=\"table\"><table><thead><tr><th scope=\"col\">Recruitment segment</th><th scope=\"col\">Target</th><th scope=\"col\">Available</th><th scope=\"col\">Shortfall</th><th scope=\"col\">Evidence</th></tr></thead><tbody><tr><td>First-time coordinators</td><td>4</td><td>6</td><td>0</td><td>R2</td></tr><tr><td>Returning coordinators</td><td>3</td><td>2</td><td>1</td><td>R2</td></tr></tbody></table></div><h2>Study Design</h2><ul><li>Proposed decision test: The riskiest assumption is that confusion in availability setup caused the three observed exits; the Scheduling PM would use the pilot findings to decide whether to replace that step. <small><a href=\"#src-1\">R1</a> <a href=\"#src-3\">R3</a></small></li><li>Proposed rival explanations: Existing workarounds or unrelated calendar-access failures could explain the exits; accounts linking exits to those causes rather than availability setup would reverse the case for replacement. <small><a href=\"#src-1\">R1</a> <a href=\"#src-3\">R3</a></small></li><li>Proposed timebox: Reserve one week for a pilot only after consent review permits recruitment, with no outreach authorized by this plan. <small><a href=\"#src-2\">R2</a></small></li></ul><h2>Sample Plan</h2><ul><li>Proposed first-time segment: Six coordinators are reachable against a target of four, giving a reachable surplus of two; the consent-eligible count is unknown while review is pending. <small><a href=\"#src-2\">R2</a></small></li><li>Proposed returning segment: Two coordinators are reachable against a target of three, giving a shortfall of one before consent eligibility is known. <small><a href=\"#src-2\">R2</a></small></li><li>Proposed recruitment control: The researcher would confirm consent eligibility and offer an opt-out before any interview, while the Scheduling PM retains the redesign decision. <small><a href=\"#src-2\">R2</a> <a href=\"#src-3\">R3</a></small></li></ul><h2>Interview Guide</h2><ul><li>Proposed prompt: Tell me about the last time you set availability for a meeting, starting with what you were trying to schedule. <small><a href=\"#src-1\">R1</a></small></li><li>Proposed prompt: What happened as you moved through availability setup that time, and where, if anywhere, did you pause or stop? <small><a href=\"#src-1\">R1</a></small></li><li>Proposed prompt: What, if anything, did you do outside the scheduling product to finish that meeting arrangement? <small><a href=\"#src-3\">R3</a></small></li><li>Proposed prompt: Think of a recent meeting arrangement that went smoothly; what did you do, and how did calendar access and time zones come into it, if at all? <small><a href=\"#src-1\">R1</a> <a href=\"#src-3\">R3</a></small></li></ul><h2>Handoff</h2><ul><li>Proposed handoff: Record anonymized, event-level notes with segment, observed task sequence, participant explanation, and any workaround or calendar-access failure, without claiming a cause for unexplained exits. <small><a href=\"#src-1\">R1</a> <a href=\"#src-3\">R3</a></small></li><li>Proposed synthesis: The researcher would compare supporting and counterexample accounts across segments, flag attribution limits from the synthetic sessions, and give the Scheduling PM the evidence for the redesign decision. <small><a href=\"#src-1\">R1</a> <a href=\"#src-2\">R2</a> <a href=\"#src-3\">R3</a></small></li><li>Outstanding consent: Mark all interviews as unstarted and all reachable candidates as consent-unconfirmed until the pending review resolves. <small><a href=\"#src-2\">R2</a></small></li></ul><h2>Open questions</h2><ul><li>What does the pending consent review permit for recruitment, interviews, notes, and opt-out?</li><li>Can a third returning coordinator be reached, or should the proposed target change?</li><li>What finding threshold would the Scheduling PM require before replacing the availability step?</li></ul><h2>Evidence supplied</h2><ol><li id=\"src-1\"><b>R1</b> — In eight synthetic usability sessions, three first-time coordinators exited at availability setup. One cited uncertainty about time zones. The others gave no reason.</li><li id=\"src-2\"><b>R2</b> — The researcher can reach six first-time coordinators and two returning coordinators. Four and three interviews respectively are desired. Consent review is pending.</li><li id=\"src-3\"><b>R3</b> — The PM owns the redesign decision. Existing workarounds and unrelated calendar-access failures are plausible explanations.</li></ol></body></html>",
+  "attempts": 1,
+  "audit": [
+    {
+      "model": "gpt-6-sol",
+      "usage": {
+        "input_tokens": 14120,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 807,
+        "reasoning_output_tokens": 125
+      },
+      "tool_calls": 0,
+      "response_sha256": "24f5b0741a592ad46a1e864cd6201a5a50d6c75fab08945585bc63be8616abab"
+    }
+  ],
+  "elapsed_seconds": 22.51,
+  "verification_scope": "Synthetic acceptance pilot using signed-in OpenAI Codex. Human approval and live operational outcomes were outside this run."
+}

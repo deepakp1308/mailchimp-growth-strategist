@@ -1,0 +1,26 @@
+{
+  "slug": "delivery-blocker",
+  "name": "Delivery Blocker Agent",
+  "summary": "Turn committed work with an impediment into an accountable follow-up, escalation or evidenced closure.",
+  "instructions": "Use the supplied as-of date for every deadline. Distinguish raised blockers from uncommitted requests. For every blocker, include its exact ID, current accountable owner (unassigned if blank), due date, concrete next step and verification evidence needed. Do not assign a new person, invent progress, send an escalation or claim a closed issue without the distinct closure record. Draft appropriate escalation text and explain where the engineering lead must decide.",
+  "fields": [
+    {
+      "key": "action_register",
+      "label": "Accountability register",
+      "description": "List all blocker IDs, owners, dates and next actions; include escalation route and closure criteria.",
+      "min_items": 2
+    },
+    {
+      "key": "escalation_draft",
+      "label": "Escalation or follow-up draft",
+      "description": "Draft an actionable message to an accountable role, for human review only.",
+      "min_items": 1
+    },
+    {
+      "key": "closure_checks",
+      "label": "Verification of resolution",
+      "description": "Identify the observable closure condition and proof for each example or blocker.",
+      "min_items": 2
+    }
+  ]
+}

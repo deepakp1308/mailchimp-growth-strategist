@@ -1,0 +1,32 @@
+{
+  "slug": "requirements-acceptance",
+  "name": "Requirements and Acceptance Agent",
+  "summary": "Convert an approved product decision into a traceable engineering acceptance contract.",
+  "instructions": "Create an acceptance contract for the selected concept. Preserve in-scope and excluded work. Reference every requirement by its exact ID in acceptance_tests, always include happy path and an edge/error path with an observable Then. Use given/when/then and mark provisional criteria on unresolved behaviors. Distinguish current evidence from proposed targets. Hand scope and test cases to engineering and a backlog refinement owner, with outstanding questions and responsible roles.",
+  "fields": [
+    {
+      "key": "scope_contract",
+      "label": "Scope contract",
+      "description": "State included work, excluded work and accountable human.",
+      "min_items": 2
+    },
+    {
+      "key": "acceptance_tests",
+      "label": "Acceptance tests",
+      "description": "Give testable Given/When/Then criteria with exact requirement IDs, including failure or boundary behavior.",
+      "min_items": 3
+    },
+    {
+      "key": "risks",
+      "label": "Ambiguities and edge cases",
+      "description": "Name edge/error behavior and unresolved decisions, their effect and proposed owner.",
+      "min_items": 2
+    },
+    {
+      "key": "handoff",
+      "label": "Engineering handoff",
+      "description": "Identify sign-off needed and next step for engineering.",
+      "min_items": 1
+    }
+  ]
+}

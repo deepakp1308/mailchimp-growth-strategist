@@ -1,0 +1,29 @@
+{
+  "brief": "Prepare value proposition options for an appointment coordinator deciding whether to replace template spreadsheets. This is a fictional case.",
+  "evidence": [
+    {
+      "id": "M1",
+      "text": "A witnessed prototype test showed a side-by-side time-zone preview before confirmation. No task-speed or conversion study has been conducted."
+    },
+    {
+      "id": "M2",
+      "text": "Buyer interviews in this fictional brief describe checking calendar times in a spreadsheet manually."
+    }
+  ],
+  "facts": {
+    "buyer": "Appointment coordinators",
+    "alternative": "Manual spreadsheet cross-check",
+    "claims": [
+      {
+        "id": "CLM-1",
+        "statement": "Preview both participants’ local times before confirming",
+        "proof": "M1"
+      },
+      {
+        "id": "CLM-2",
+        "statement": "Cuts scheduling time in half",
+        "proof": null
+      }
+    ]
+  }
+}

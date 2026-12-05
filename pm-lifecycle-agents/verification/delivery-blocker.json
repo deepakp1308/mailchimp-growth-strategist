@@ -1,0 +1,110 @@
+{
+  "id": "87c20c88e6494c57959d5b93f23e3319",
+  "agent": "delivery-blocker",
+  "provider": "codex",
+  "model": "gpt-6-sol",
+  "input_sha256": "0072183fe3da8dc2658642bcc6e4e01af748198b367afe35b3b65bdacfc580d0",
+  "created_at": "2026-12-05T22:19:21.546602+00:00",
+  "case": {
+    "brief": "Prepare a delivery follow-up for the already committed reminder feature in a fictional scheduling pilot.",
+    "evidence": [
+      {
+        "id": "B1",
+        "text": "Integration lead owns the calendar sandbox quota issue. The promised quota decision was due on December 3 and is still missing."
+      },
+      {
+        "id": "B2",
+        "text": "No one has accepted ownership of localized reminder copy. Design asked engineering for a named decision owner by December 8."
+      }
+    ],
+    "facts": {
+      "as_of": "2026-12-05",
+      "blockers": [
+        {
+          "id": "BLK-1",
+          "summary": "Calendar sandbox quota",
+          "owner": "Integration lead",
+          "raised": "2026-12-01",
+          "due": "2026-12-03",
+          "state": "open",
+          "source": "B1",
+          "closure_source": null
+        },
+        {
+          "id": "BLK-2",
+          "summary": "Localized reminder copy",
+          "owner": "",
+          "raised": "2026-12-04",
+          "due": "2026-12-08",
+          "state": "open",
+          "source": "B2",
+          "closure_source": null
+        }
+      ]
+    }
+  },
+  "result": {
+    "decision": "ESCALATE: As of 2026-12-05, the committed reminder feature has two open blockers. The calendar sandbox quota decision is overdue, and ownership of localized reminder copy remains unaccepted.",
+    "sections": {
+      "action_register": [
+        {
+          "text": "BLK-1 — Calendar sandbox quota. Current accountable owner: Integration lead. Due: 2026-12-03; the promised decision is overdue. Proposed next step: request the quota decision and its documented outcome from the Integration lead, then route any delivery tradeoff requiring a decision to the engineering lead. Closure requires a distinct decision record showing the quota outcome and evidence that the pilot can use the calendar sandbox.",
+          "evidence_ids": [
+            "B1"
+          ]
+        },
+        {
+          "text": "BLK-2 — Localized reminder copy. Current accountable owner: unassigned. Design requested a named decision owner from engineering by 2026-12-08; this is a request deadline, not a commitment to finish the copy. Proposed next step: ask the engineering lead to decide who will own the copy decision and record that person's acceptance. Closure requires a distinct record of accepted ownership and the approved localized copy for the reminder feature.",
+          "evidence_ids": [
+            "B2"
+          ]
+        }
+      ],
+      "escalation_draft": [
+        {
+          "text": "Proposed message for human review to the engineering lead: As of 2026-12-05, BLK-1 is awaiting the Integration lead's calendar sandbox quota decision, due 2026-12-03. Please resolve any delivery tradeoff if the quota remains insufficient and identify what decision record will confirm the outcome. For BLK-2, Design requested a named decision owner for localized reminder copy by 2026-12-08, but no one has accepted ownership. Please decide who will own that decision and confirm their acceptance. These requests are still open; no resolution is being claimed.",
+          "evidence_ids": [
+            "B1",
+            "B2"
+          ]
+        }
+      ],
+      "closure_checks": [
+        {
+          "text": "BLK-1 closes only when a distinct closure record includes the calendar sandbox quota decision and observable proof that the pilot's calendar integration can operate within the available quota. No closure record is supplied.",
+          "evidence_ids": [
+            "B1"
+          ]
+        },
+        {
+          "text": "BLK-2 closes only when a distinct closure record shows a named owner accepted the localized reminder copy decision and includes the approved copy. No accepted owner or closure record is supplied.",
+          "evidence_ids": [
+            "B2"
+          ]
+        }
+      ]
+    },
+    "open_questions": [
+      "What is the calendar sandbox quota decision, and will it support the scheduling pilot?",
+      "Who will accept ownership of the localized reminder copy decision, and what approval evidence will be recorded?"
+    ]
+  },
+  "artifact": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Delivery Blocker</title>\n<style>body{font:16px/1.55 system-ui;color:#183c38;max-width:960px;margin:auto;padding:2rem;background:#fcfbf7}h1,h2{line-height:1.2}h2{margin-top:2rem}table{border-collapse:collapse;width:100%}td,th{border:1px solid #abbcb1;padding:.5rem;text-align:left;overflow-wrap:anywhere}.table{overflow:auto}a{color:#07594c}li{margin:.5rem 0}summary{cursor:pointer}.alternatives{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}article,details{border:1px solid #b3c5bb;padding:.6rem}small{white-space:normal}@media print{body{max-width:none;padding:0}}</style></head>\n<body><h1>Delivery Blocker</h1><p>Prepare a delivery follow-up for the already committed reminder feature in a fictional scheduling pilot.</p><h2>Recommendation</h2><p>ESCALATE: As of 2026-12-05, the committed reminder feature has two open blockers. The calendar sandbox quota decision is overdue, and ownership of localized reminder copy remains unaccepted.</p><h2>Case facts</h2><div class=\"table\"><table><thead><tr><th scope=\"col\">Blocker</th><th scope=\"col\">Owner</th><th scope=\"col\">Due</th><th scope=\"col\">Days open at snapshot</th><th scope=\"col\">Disposition</th><th scope=\"col\">Evidence</th></tr></thead><tbody><tr><td>BLK-1</td><td>Integration lead</td><td>2026-12-03</td><td>4</td><td>escalate overdue</td><td>B1</td></tr><tr><td>BLK-2</td><td>Unassigned</td><td>2026-12-08</td><td>1</td><td>assign owner</td><td>B2</td></tr></tbody></table></div><h2>Action Register</h2><ul><li>BLK-1 — Calendar sandbox quota. Current accountable owner: Integration lead. Due: 2026-12-03; the promised decision is overdue. Proposed next step: request the quota decision and its documented outcome from the Integration lead, then route any delivery tradeoff requiring a decision to the engineering lead. Closure requires a distinct decision record showing the quota outcome and evidence that the pilot can use the calendar sandbox. <small><a href=\"#src-1\">B1</a></small></li><li>BLK-2 — Localized reminder copy. Current accountable owner: unassigned. Design requested a named decision owner from engineering by 2026-12-08; this is a request deadline, not a commitment to finish the copy. Proposed next step: ask the engineering lead to decide who will own the copy decision and record that person&#x27;s acceptance. Closure requires a distinct record of accepted ownership and the approved localized copy for the reminder feature. <small><a href=\"#src-2\">B2</a></small></li></ul><h2>Escalation Draft</h2><ul><li>Proposed message for human review to the engineering lead: As of 2026-12-05, BLK-1 is awaiting the Integration lead&#x27;s calendar sandbox quota decision, due 2026-12-03. Please resolve any delivery tradeoff if the quota remains insufficient and identify what decision record will confirm the outcome. For BLK-2, Design requested a named decision owner for localized reminder copy by 2026-12-08, but no one has accepted ownership. Please decide who will own that decision and confirm their acceptance. These requests are still open; no resolution is being claimed. <small><a href=\"#src-1\">B1</a> <a href=\"#src-2\">B2</a></small></li></ul><h2>Closure Checks</h2><ul><li>BLK-1 closes only when a distinct closure record includes the calendar sandbox quota decision and observable proof that the pilot&#x27;s calendar integration can operate within the available quota. No closure record is supplied. <small><a href=\"#src-1\">B1</a></small></li><li>BLK-2 closes only when a distinct closure record shows a named owner accepted the localized reminder copy decision and includes the approved copy. No accepted owner or closure record is supplied. <small><a href=\"#src-2\">B2</a></small></li></ul><h2>Open questions</h2><ul><li>What is the calendar sandbox quota decision, and will it support the scheduling pilot?</li><li>Who will accept ownership of the localized reminder copy decision, and what approval evidence will be recorded?</li></ul><h2>Evidence supplied</h2><ol><li id=\"src-1\"><b>B1</b> — Integration lead owns the calendar sandbox quota issue. The promised quota decision was due on December 3 and is still missing.</li><li id=\"src-2\"><b>B2</b> — No one has accepted ownership of localized reminder copy. Design asked engineering for a named decision owner by December 8.</li></ol></body></html>",
+  "attempts": 1,
+  "audit": [
+    {
+      "model": "gpt-6-sol",
+      "usage": {
+        "input_tokens": 14013,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 751,
+        "reasoning_output_tokens": 142
+      },
+      "tool_calls": 0,
+      "response_sha256": "9d451df7c350c797e154ecd6b0bb1e921312d26e0547eff352b64ec54760c5db"
+    }
+  ],
+  "elapsed_seconds": 24.75,
+  "verification_scope": "Synthetic acceptance pilot using signed-in OpenAI Codex. Human approval and live operational outcomes were outside this run."
+}

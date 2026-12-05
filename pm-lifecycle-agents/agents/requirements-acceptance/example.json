@@ -1,0 +1,38 @@
+{
+  "brief": "Write a release-one acceptance contract for a fictional scheduler’s meeting preview. The team wants something it can review at kickoff.",
+  "evidence": [
+    {
+      "id": "P1",
+      "text": "The selected concept displays both attendees’ local times before confirmation and permits changing the organizer’s time zone."
+    },
+    {
+      "id": "P2",
+      "text": "Invitations must never be sent from the preview. The owner has not decided how to represent an unknown attendee time zone."
+    }
+  ],
+  "facts": {
+    "decision_owner": "Scheduling PM",
+    "in_scope": [
+      "Preview both local times",
+      "Change organizer time zone"
+    ],
+    "out_of_scope": [
+      "Send invitations",
+      "Bulk events"
+    ],
+    "requirements": [
+      {
+        "id": "REQ-1",
+        "behavior": "Show both local times before confirmation",
+        "state": "agreed",
+        "source": "P1"
+      },
+      {
+        "id": "REQ-2",
+        "behavior": "Handle an unknown attendee time zone",
+        "state": "unresolved",
+        "source": "P2"
+      }
+    ]
+  }
+}

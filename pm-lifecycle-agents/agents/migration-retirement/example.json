@@ -1,0 +1,46 @@
+{
+  "brief": "Decide whether to retire a fictional legacy schedule editor after a partial migration. Prepare the review record without modifying accounts.",
+  "evidence": [
+    {
+      "id": "G1",
+      "text": "Standard cohort: 36 of 40 eligible accounts migrated. 76 of 80 critical tasks succeeded, parity is complete, and no critical incidents were reported."
+    },
+    {
+      "id": "G2",
+      "text": "Advanced cohort: just 2 of 12 accounts migrated. Custom work-week parity is missing. Four of four pilot tasks passed; there were no critical incidents."
+    },
+    {
+      "id": "G3",
+      "text": "The service owner requests sunset. The recovery rehearsal passed. The agreed task-success floor is 90% in every cohort and the critical incident limit is zero."
+    }
+  ],
+  "facts": {
+    "requested_action": "sunset",
+    "sunset_owner": "Scheduling service owner",
+    "recovery_tested": true,
+    "min_task_success_pct": 90,
+    "max_critical_incidents": 0,
+    "cohorts": [
+      {
+        "id": "STANDARD",
+        "eligible": 40,
+        "migrated": 36,
+        "parity_complete": true,
+        "attempts": 80,
+        "successes": 76,
+        "critical_incidents": 0,
+        "source": "G1"
+      },
+      {
+        "id": "ADVANCED",
+        "eligible": 12,
+        "migrated": 2,
+        "parity_complete": false,
+        "attempts": 4,
+        "successes": 4,
+        "critical_incidents": 0,
+        "source": "G2"
+      }
+    ]
+  }
+}
